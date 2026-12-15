@@ -21,7 +21,7 @@ Código, identificador e assunto de commit ficam em inglês. Texto para pessoas 
 A branch de trabalho nasce de `sandbox` e usa só `feat/`, `fix/` ou `chore/`, com a chave do card:
 
 ```text
-feat/DPDEV-123-short-slug
+feat/ABC-123-short-slug
 ```
 
 Não use `hotfix/`, `release/` nem `feature/`.

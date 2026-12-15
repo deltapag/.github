@@ -6,9 +6,9 @@ A precedência, aqui e nos outros repositórios, é a pasta `.github/`, depois a
 
 ## Issues
 
-`ISSUE_TEMPLATE/` tem sete formulários e `config.yml`. `blank_issues_enabled` é `false`: não há issue em branco. Vulnerabilidade não entra em issue pública. O caminho está em [SECURITY.md](../SECURITY.md).
+`ISSUE_TEMPLATE/` tem nove formulários e `config.yml`. `blank_issues_enabled` é `false`: não há issue em branco. Vulnerabilidade explorável não entra em issue pública. O caminho está em [SECURITY.md](../SECURITY.md). O formulário de segurança é só para hardening e assunto não sensível.
 
-O campo Card Jira pede a chave em maiúsculas, como `DPDEV-123`. Não cole a URL do Jira. A `labels:` de cada formulário só usa nome que existe em `labels.yml`.
+O campo Card Jira pede a chave em maiúsculas, como `ABC-123`. Não cole a URL do Jira. A `labels:` de cada formulário só usa nome que existe em `labels.yml`.
 
 | Arquivo | Uso | Labels |
 | --- | --- | --- |
@@ -19,6 +19,8 @@ O campo Card Jira pede a chave em maiúsculas, como `DPDEV-123`. Não cole a URL
 | `05-docs.yml` | Documentação | `📝 docs` |
 | `06-refactor.yml` | Débito técnico | `♻️ refactor` |
 | `07-ui-ux.yml` | Interface e acessibilidade | `💄 ui/ux`, `🧐 triagem` |
+| `08-infra.yml` | Mudança de infraestrutura | `🔧 chore`, `🧐 triagem` |
+| `09-seguranca.yml` | Hardening, sem detalhe explorável | `🔒️ segurança` |
 
 ## Pull requests
 
@@ -37,7 +39,7 @@ Não há branch `hotfix/`, `feature/` nem `main`. O template `hotfix.md` só ent
 
 O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Promoção não usa estes templates.
 
-A branch leva a chave Jira, como `feat/DPDEV-123-short-slug`. O corpo leva `Card Jira: DPDEV-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Exemplo: `✨ (billing): add invoice export`. Não use `✨ feat:`.
+A branch leva a chave Jira, como `feat/ABC-123-short-slug`. O corpo leva `Card Jira: ABC-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Exemplo: `✨ (billing): add invoice export`. Não use `✨ feat:`.
 
 O modelo de branch está em [branches e releases](branches-e-releases.md). A chave está em [Jira](jira.md). O título está em [commits e gitmoji](commits-gitmoji.md).
 

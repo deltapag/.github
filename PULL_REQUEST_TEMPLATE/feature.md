@@ -13,8 +13,8 @@ Comentário HTML não conta como conteúdo.
 <!-- O que esta funcionalidade entrega, em uma a três frases. -->
 
 ## Card
-<!-- Complete o número. Chave em maiúsculas, como DPDEV-123. Pode citar a issue: Closes #123. -->
-Card Jira: DPDEV-
+<!-- Complete o número. Chave em maiúsculas, como ABC-123. Pode citar a issue: Closes #123. -->
+Card Jira: ABC-
 
 ## O que foi implementado
 <!-- Liste o que mudou. -->

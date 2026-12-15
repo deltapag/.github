@@ -14,7 +14,7 @@ Correção urgente não usa branch `hotfix/`. Na branch `fix/`, abra o template 
 
 Título: `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Exemplo: `🐛 (checkout): fix tax rounding`. Não use `🐛 fix:`.
 
-A branch leva a chave Jira, como `feat/DPDEV-123-short-slug`. O corpo leva `Card Jira: DPDEV-123`. O título não leva a chave.
+A branch leva a chave Jira, como `feat/ABC-123-short-slug`. O corpo leva `Card Jira: ABC-123`. O título não leva a chave.
 
 O pull request de trabalho entra em `sandbox` por squash. Ao abrir, o GitHub sugere `prod`: reaponte para `sandbox`. A promoção é um pull request de `sandbox` para `prod`, com merge commit. Promoção não usa estes templates de trabalho.
 

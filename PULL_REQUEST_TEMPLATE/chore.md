@@ -13,8 +13,8 @@ Comentário HTML não conta como conteúdo.
 <!-- O que muda, em uma a três frases. -->
 
 ## Card
-<!-- Complete o número. Chave em maiúsculas, como DPDEV-123. -->
-Card Jira: DPDEV-
+<!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
+Card Jira: ABC-
 
 ## Tipo de tarefa
 <!-- Uma linha: dependências, documentação, CI, configuração, lint, código morto, tooling ou infraestrutura. -->

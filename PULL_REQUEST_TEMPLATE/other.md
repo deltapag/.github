@@ -24,8 +24,8 @@ Comentário HTML não conta como conteúdo.
 <!-- Passos e o resultado esperado. -->
 
 ## Card
-<!-- Complete o número. Chave em maiúsculas, como DPDEV-123. -->
-Card Jira: DPDEV-
+<!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
+Card Jira: ABC-
 
 ## Destino
 - [ ] Destino conferido: trabalho entra em `sandbox` por squash; promoção de `sandbox` para `prod` é merge commit

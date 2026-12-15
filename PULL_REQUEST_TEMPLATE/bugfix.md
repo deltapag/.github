@@ -13,8 +13,8 @@ Comentário HTML não conta como conteúdo.
 <!-- Qual defeito foi corrigido, em uma ou duas frases. -->
 
 ## Card
-<!-- Complete o número. Chave em maiúsculas, como DPDEV-123. Pode citar a issue: Fixes #123. -->
-Card Jira: DPDEV-
+<!-- Complete o número. Chave em maiúsculas, como ABC-123. Pode citar a issue: Fixes #123. -->
+Card Jira: ABC-
 
 ## Causa raiz
 <!-- Por que o defeito acontecia. Não basta escrever que foi corrigido. -->

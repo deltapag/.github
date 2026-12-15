@@ -30,8 +30,8 @@ Comentário HTML não conta como conteúdo.
 <!-- Evidência em sandbox e, se couber, local. -->
 
 ## Card
-<!-- Complete o número. Chave em maiúsculas, como DPDEV-123. -->
-Card Jira: DPDEV-
+<!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
+Card Jira: ABC-
 
 ## Destino
 - [ ] Branch `fix/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash

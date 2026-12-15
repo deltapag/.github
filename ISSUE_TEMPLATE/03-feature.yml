@@ -65,8 +65,8 @@ body:
     id: jira
     attributes:
       label: Card Jira
-      description: Opcional. Chave em maiúsculas, como DPDEV-123. Não cole a URL do Jira.
-      placeholder: DPDEV-123
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
     validations:
       required: false
 
