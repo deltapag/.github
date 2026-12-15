@@ -1,0 +1,99 @@
+name: "🔧 Infraestrutura"
+description: "Mudança de infraestrutura: ambiente, região, custo e rollback."
+title: "🔧 "
+labels: ["🔧 chore", "🧐 triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva a mudança sem colar segredo, connection string, dado de cliente
+        ou dado de cartão. A conta entra como texto livre, sem número de exemplo.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: Antes de abrir
+      options:
+        - label: Não colei segredo, connection string nem dado de cliente
+          required: true
+        - label: Busquei nas issues abertas e não encontrei uma igual
+          required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Onde a mudança vale.
+      options:
+        - sandbox
+        - prod
+        - sandbox e prod
+    validations:
+      required: true
+
+  - type: input
+    id: region
+    attributes:
+      label: Região
+      description: Região do provedor em que a mudança vale.
+    validations:
+      required: true
+
+  - type: input
+    id: account
+    attributes:
+      label: Conta AWS
+      description: Texto livre. Não use número de exemplo.
+    validations:
+      required: true
+
+  - type: textarea
+    id: resources
+    attributes:
+      label: Recursos afetados
+      description: O que será criado, alterado ou removido.
+    validations:
+      required: true
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: Custo estimado
+      description: Ordem de grandeza e o que compõe o valor.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reversible
+    attributes:
+      label: O que é reversível
+      description: O que dá para desfazer e o que permanece.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Plano de rollback
+      description: Como voltar ao estado anterior se a mudança piorar.
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas
+      description: Opcional. Contexto que não cabe nos campos acima, sem dado sensível.
+    validations:
+      required: false

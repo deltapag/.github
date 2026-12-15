@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Templates, labels e guias
+    url: https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md
+    about: Modelos de issue, pull request e labels. Leia o guia antes de abrir uma issue.
+  - name: Reportar vulnerabilidade em canal privado
+    url: https://github.com/deltapag/.github/blob/prod/SECURITY.md
+    about: Não descreva vulnerabilidade em issue pública. Siga o SECURITY.md.

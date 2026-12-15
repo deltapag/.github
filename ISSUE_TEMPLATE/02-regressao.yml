@@ -1,0 +1,113 @@
+name: "💥 Regressão"
+description: "Funcionava antes e quebrou depois de uma mudança."
+title: "💥 "
+labels: ["🐛 bug", "💥 regressão", "🧐 triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Confirme que a quebra não é uma mudança intencional já descrita em pull request recente.
+        Não cole segredo, dado de cliente ou dado de cartão.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: Antes de abrir
+      options:
+        - label: Conferi os pull requests recentes e isto não parece mudança intencional
+          required: true
+        - label: Não existe issue aberta para esta regressão
+          required: true
+
+  - type: input
+    id: last-working
+    attributes:
+      label: Último ponto em que funcionava
+      description: Commit, tag ou pull request.
+      placeholder: "commit abc1234 ou pull request 30"
+    validations:
+      required: true
+
+  - type: input
+    id: first-broken
+    attributes:
+      label: Primeiro ponto com o problema
+      description: Commit, tag ou pull request.
+      placeholder: "commit def5678 ou pull request 32"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: O que mudou
+      description: Comportamento entre os dois pontos, em poucas frases.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Passos numerados, com o resultado de cada um.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Onde a regressão aparece. Não cole segredo nem dado de cliente.
+      value: |
+        - Ambiente (local, sandbox ou prod):
+        - Versão ou tag:
+        - Cliente (navegador, app ou API), se houver:
+        - Sistema operacional:
+      render: markdown
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
+    validations:
+      required: false
+
+  - type: input
+    id: suspect
+    attributes:
+      label: Commit ou pull request suspeito
+      description: Opcional. Aponte o candidato se já investigou.
+      placeholder: "abc1234 ou pull request 32"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: workaround
+    attributes:
+      label: Existe contorno?
+      description: Opcional.
+      options:
+        - "Sim, voltando ao ponto anterior"
+        - "Sim, com mudança de configuração"
+        - "Não"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Opcional. Remova token, senha e dado pessoal antes de colar.
+      render: shell
+    validations:
+      required: false
