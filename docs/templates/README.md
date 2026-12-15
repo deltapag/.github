@@ -17,3 +17,7 @@ Copie para `.github/dependabot.yml` e ajuste o `directory` de cada ecossistema. 
 ## labels.yml
 
 O catálogo separa tipo, prioridade, área e status. A cor é o hexadecimal de seis dígitos que a API de labels aceita. Aplicar o catálogo é um passo posterior, fora deste repositório.
+
+## README.template.md
+
+Esqueleto do `README.md` de produto. Copie para a raiz do repositório de destino e troque os placeholders. Os títulos de nível 2 são fixos: o check de CI procura essa grafia, nesta ordem. O guia está em [padrão de README](../readme-padrao.md). O GitHub não aplica este arquivo sozinho.

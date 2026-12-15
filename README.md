@@ -28,4 +28,5 @@ Rulesets e required workflows dependem do plano GitHub Team. Os comandos estão 
 - [Commits](docs/commits-gitmoji.md)
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
+- [Padrão de README](docs/readme-padrao.md)
 - [Segurança](SECURITY.md)
