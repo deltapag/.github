@@ -1,0 +1,6 @@
+{
+  "name": "Release",
+  "description": "Publica vX.Y.Z no push em prod e vX.Y.Z-sandbox.N no push em sandbox. Não cria tag na mão.",
+  "iconName": "octicon tag",
+  "categories": ["deployment"]
+}
