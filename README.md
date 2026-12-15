@@ -6,9 +6,9 @@ Padrão público de community health da organização `deltapag`. O GitHub só a
 
 Um arquivo daqui vira o padrão do repositório da organização que não tem o próprio arquivo do mesmo tipo. Se o repositório tem o seu, o dele ganha.
 
-Entram nesse padrão `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, o template de pull request e os formulários de issue.
+Entram nesse padrão `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, o template de pull request e os formulários de issue. Esses templates ficam na raiz (`pull_request_template.md`, `PULL_REQUEST_TEMPLATE/`, `ISSUE_TEMPLATE/`). Um arquivo do mesmo tipo dentro de `.github/` esconde o da raiz.
 
-Não entram: o workflow de lint e o Dependabot deste repositório, os textos em `docs/` e o catálogo em `docs/templates/`. `profile/README.md` aparece na página da organização.
+Não entram: o workflow de lint e o Dependabot deste repositório, os textos em `docs/` e o catálogo em `docs/templates/`. `labels.yml` na raiz é a lista canônica de nomes. O GitHub não cria label a partir dele. `profile/README.md` aparece na página da organização.
 
 ## Branches
 
@@ -28,4 +28,6 @@ Rulesets e required workflows dependem do plano GitHub Team. Os comandos estão 
 - [Commits](docs/commits-gitmoji.md)
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
+- [Padrão de README](docs/readme-padrao.md)
+- [Templates e labels](docs/templates-e-labels.md)
 - [Segurança](SECURITY.md)

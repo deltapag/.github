@@ -18,7 +18,7 @@ flowchart TD
 
 ## Regras
 
-- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/DPDEV-123-short-slug`. Ela nasce de `sandbox`.
+- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. Ela nasce de `sandbox`.
 - O pull request de trabalho entra em `sandbox` por squash. O título do PR é o assunto gitmoji e vira o commit do squash.
 - Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha.
 - Promoção para produção é um pull request `sandbox` → `prod`, com merge commit, sem squash. O merge commit preserva os commits de `sandbox`, então `prod` e `sandbox` não divergem. Esse PR não é reapontado para `sandbox`.

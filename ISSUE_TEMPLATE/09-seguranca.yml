@@ -1,0 +1,66 @@
+name: "🔒️ Segurança"
+description: "Hardening ou assunto de segurança que não é vulnerabilidade explorável."
+title: "🔒️ "
+labels: ["🔒️ segurança"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Não descreva vulnerabilidade explorável nesta issue. Ela é pública.
+        Use o contato privado descrito em SECURITY.md.
+
+        Este formulário é só para hardening e assunto não sensível.
+        Não cole prova de conceito, credencial, dado de cliente ou dado de cartão.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: checkboxes
+    id: acknowledgment
+    attributes:
+      label: Confirmação
+      options:
+        - label: Esta issue é pública e o relato não traz vulnerabilidade explorável
+          required: true
+        - label: Vulnerabilidade explorável vai pelo contato privado do SECURITY.md
+          required: true
+
+  - type: textarea
+    id: topic
+    attributes:
+      label: Assunto
+      description: Hardening ou melhoria, sem passo explorável.
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Onde
+      description: Arquivo, módulo ou superfície, sem dado sensível.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: O que mudar
+      description: A melhoria proposta, em termos gerais.
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas
+      description: Opcional. Contexto não sensível.
+    validations:
+      required: false

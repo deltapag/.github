@@ -7,6 +7,8 @@ Este guia é o padrão da organização. O repositório que tiver o próprio arq
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
 - [Rulesets](docs/rulesets.md), para uma pessoa aplicar depois do plano GitHub Team
+- [Padrão de README](docs/readme-padrao.md)
+- [Templates e labels](docs/templates-e-labels.md)
 
 ## Idioma
 
@@ -19,7 +21,7 @@ Código, identificador e assunto de commit ficam em inglês. Texto para pessoas 
 A branch de trabalho nasce de `sandbox` e usa só `feat/`, `fix/` ou `chore/`, com a chave do card:
 
 ```text
-feat/DPDEV-123-short-slug
+feat/ABC-123-short-slug
 ```
 
 Não use `hotfix/`, `release/` nem `feature/`.

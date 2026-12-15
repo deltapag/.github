@@ -1,0 +1,88 @@
+name: "♻️ Refactor"
+description: "Melhoria interna que não muda o comportamento externo."
+title: "♻️ "
+labels: ["♻️ refactor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use para débito técnico, limpeza, atualização de dependência ou mudança de estrutura.
+        Não cole segredo nem dado de cliente.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: dropdown
+    id: motivation
+    attributes:
+      label: Motivação
+      options:
+        - Manutenibilidade ou legibilidade
+        - Remover código morto
+        - Atualizar dependências
+        - Mudança de estrutura
+        - Testabilidade ou cobertura
+        - Tipagem
+        - Lint ou padronização
+    validations:
+      required: true
+
+  - type: textarea
+    id: area
+    attributes:
+      label: Área afetada
+      description: Módulo, pacote ou diretório.
+      placeholder: módulo de cobrança, pacote de cliente HTTP
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Situação atual
+      description: O que está ruim e qual o custo de deixar assim.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: O que muda por dentro, sem alterar o comportamento externo.
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
+    validations:
+      required: false
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plano incremental
+      description: Opcional. Passos que podem virar pull requests separados.
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riscos e mitigação
+      description: Opcional.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: guarantees
+    attributes:
+      label: Garantias
+      description: Opcional. Marque só o que já for verdade.
+      options:
+        - label: Não altera comportamento externo nem API pública
+          required: false
+        - label: Já existem testes cobrindo a área
+          required: false

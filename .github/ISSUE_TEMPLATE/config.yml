@@ -1,7 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Reportar vulnerabilidade em canal privado
-    url: https://github.com/deltapag/.github/blob/prod/SECURITY.md
-    about: >-
-      Não descreva vulnerabilidades em issue pública.
-      Siga o SECURITY.md. Canal adicional: <definir canal>.

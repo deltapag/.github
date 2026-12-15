@@ -1,0 +1,76 @@
+name: "⚡️ Performance"
+description: "Lentidão, consumo excessivo ou tamanho fora do esperado. Traga medição."
+title: "⚡️ "
+labels: ["⚡️ performance", "🧐 triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Diga o que está lento e o número medido. Adjetivo sem medição não basta.
+        Não cole segredo, dado de cliente ou dado de cartão.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: O que está lento
+      description: Operação, tela, endpoint ou comando afetado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Medição atual
+      description: Tempo, memória, CPU ou tamanho, e como foi medido.
+      placeholder: "Resposta em 4,2 s na mediana de 20 chamadas, no ambiente sandbox."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Como reproduzir a medição
+      description: Comando ou passo, sem segredo.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      value: |
+        - Ambiente (local, sandbox ou prod):
+        - Versão ou tag:
+        - Sistema ou hardware:
+        - Volume de dados:
+      render: markdown
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      placeholder: ABC-123
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Meta ou referência
+      description: Opcional. Valor de uma versão anterior ou de um limite aceitável.
+    validations:
+      required: false
+
+  - type: textarea
+    id: profiling
+    attributes:
+      label: Profiling
+      description: Opcional. O que o profiler mostrou. Não anexe dump com dado de cliente.
+    validations:
+      required: false
