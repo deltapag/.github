@@ -1,0 +1,62 @@
+# Catálogo para aplicação posterior. Não cria labels.
+labels:
+  - name: type:feat
+    color: "1D76DB"
+    description: Funcionalidade
+  - name: type:fix
+    color: "D73A4A"
+    description: Correção
+  - name: type:chore
+    color: "FBCA04"
+    description: Manutenção
+  - name: type:docs
+    color: "0075CA"
+    description: Documentação
+  - name: type:security
+    color: "B60205"
+    description: Segurança
+  - name: priority:critical
+    color: "B60205"
+    description: Prioridade crítica
+  - name: priority:high
+    color: "D93F0B"
+    description: Prioridade alta
+  - name: priority:medium
+    color: "FBCA04"
+    description: Prioridade média
+  - name: priority:low
+    color: "C5DEF5"
+    description: Prioridade baixa
+  - name: area:backend
+    color: "5319E7"
+    description: Backend
+  - name: area:frontend
+    color: "1D76DB"
+    description: Frontend
+  - name: area:infra
+    color: "006B75"
+    description: Infraestrutura
+  - name: area:data
+    color: "0052CC"
+    description: Dados
+  - name: area:security
+    color: "B60205"
+    description: Área de segurança
+  - name: area:docs
+    color: "0075CA"
+    description: Área de documentação
+  - name: status:needs-info
+    color: "D4C5F9"
+    description: Falta informação
+  - name: status:blocked
+    color: "E99695"
+    description: Bloqueado
+  - name: status:in-progress
+    color: "FBCA04"
+    description: Em andamento
+  - name: status:in-review
+    color: "BFD4F2"
+    description: Em review
+  - name: status:ready
+    color: "0E8A16"
+    description: Pronto
