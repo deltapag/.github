@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img">
+  <title>+Delta. Mais que uma maquininha.</title>
+  <desc>Banner escuro da +Delta, com o sinal de mais em laranja sobre fundo tinta.</desc>
+  <rect width="1280" height="400" fill="#141414"/>
+  <circle cx="214" cy="200" r="168" fill="#262626"/>
+  <circle cx="214" cy="200" r="168" fill="none" stroke="#FF6A00" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="214" cy="200" r="132" fill="none" stroke="#FF6A00" stroke-opacity="0.28" stroke-width="1"/>
+  <g transform="translate(129 115)">
+    <g transform="translate(0 170) skewX(-8) translate(0 -170)">
+      <path fill="#FF6A00" d="M37.5 0 H62.5 V37.5 H100 V62.5 H62.5 V100 H37.5 V62.5 H0 V37.5 H37.5 Z" transform="scale(1.7)"/>
+    </g>
+  </g>
+  <text x="430" y="132" fill="#D4D4D4" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="650" letter-spacing="3.2">MAIS DELTA</text>
+  <rect x="430" y="150" width="56" height="4" fill="#FF6A00"/>
+  <text x="430" y="232" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2.4">
+    <tspan fill="#FF6A00">+</tspan><tspan fill="#F5F2EA">Delta</tspan>
+  </text>
+  <text x="430" y="286" fill="#F5F2EA" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="560">Mais que uma maquininha.</text>
+  <text x="430" y="328" fill="#D4D4D4" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="450">Tecnologia para receber. Clareza para crescer.</text>
+</svg>
