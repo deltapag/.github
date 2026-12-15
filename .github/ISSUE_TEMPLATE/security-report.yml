@@ -1,0 +1,24 @@
+name: Relato de segurança
+description: Não use esta issue para descrever uma vulnerabilidade.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue é pública. Não escreva detalhe de vulnerabilidade,
+        prova de conceito, credencial, dado de cliente ou dado de cartão.
+
+        Reporte em particular pelo Security Advisories do repositório
+        afetado (aba Security, Report a vulnerability). O caminho está
+        em SECURITY.md:
+        https://github.com/deltapag/.github/blob/prod/SECURITY.md
+
+        Canal adicional: <definir canal>.
+  - type: checkboxes
+    id: acknowledgment
+    attributes:
+      label: Confirmação
+      options:
+        - label: >-
+            Entendi que esta issue é pública e não colei detalhe sensível.
+            Vou usar o canal privado descrito em SECURITY.md.
+          required: true
