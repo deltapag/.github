@@ -1,0 +1,71 @@
+# Lint deste repositório. Roda em todo pull request aberto aqui.
+name: Lint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install actionlint
+        shell: bash
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256_AMD64: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          ACTIONLINT_SHA256_ARM64: 325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
+        run: |
+          set -euo pipefail
+          : "${RUNNER_TEMP:?}"
+          : "${GITHUB_PATH:?}"
+          case "$(uname -m)" in
+            x86_64)
+              arch="linux_amd64"
+              expected="${ACTIONLINT_SHA256_AMD64}"
+              ;;
+            aarch64|arm64)
+              arch="linux_arm64"
+              expected="${ACTIONLINT_SHA256_ARM64}"
+              ;;
+            *)
+              echo "Arquitetura não suportada: $(uname -m)" >&2
+              exit 1
+              ;;
+          esac
+          archive="actionlint_${ACTIONLINT_VERSION}_${arch}.tar.gz"
+          url="https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
+          curl --fail --silent --show-error --location --output "${archive}" "${url}"
+          echo "${expected}  ${archive}" | sha256sum --check --strict -
+          tar --extract --gzip --file "${archive}" actionlint
+          install_dir="${RUNNER_TEMP}/actionlint-bin"
+          mkdir -p "${install_dir}"
+          install -m 0755 actionlint "${install_dir}/actionlint"
+          echo "${install_dir}" >> "${GITHUB_PATH}"
+          rm -f "${archive}" actionlint
+
+      - name: Install yamllint
+        run: python -m pip install --require-hashes -r .github/lint/requirements.txt
+
+      - name: Run actionlint
+        run: actionlint
+
+      - name: Run yamllint
+        run: yamllint -s .

@@ -1,0 +1,7 @@
+# Exemplo. Este arquivo não é um CODEOWNERS ativo.
+# Copie para .github/CODEOWNERS do repositório de destino
+# e troque os times pelos times reais.
+
+* @deltapag/devops
+/.github/ @deltapag/devops
+*.tf @deltapag/devops

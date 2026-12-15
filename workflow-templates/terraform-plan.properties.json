@@ -1,0 +1,7 @@
+{
+  "name": "Terraform plan",
+  "description": "Plan de Terraform e pr-conventions em pull request para prod e sandbox. OIDC só no job de plan.",
+  "iconName": "octicon server",
+  "categories": ["continuous-integration", "HCL"],
+  "filePatterns": [".*\\.tf$"]
+}

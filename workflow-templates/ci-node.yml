@@ -1,0 +1,34 @@
+# CI em pull request para prod e sandbox.
+# Ao abrir um PR de feat/fix/chore, o GitHub mira prod (branch padrão).
+# Mude o destino para sandbox. Se continuar em prod, pr-conventions falha.
+# Promoção é outro PR: sandbox -> prod, merge commit, sem squash.
+# A referência @prod é provisória: fixe em uma tag de release ou em um SHA
+# assim que existir uma versão publicada.
+# Não use pull_request_target.
+name: CI Node
+
+on:
+  pull_request:
+    branches:
+      - prod
+      - sandbox
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-node-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-conventions:
+    name: pr-conventions
+    permissions:
+      contents: read
+    uses: deltapag/ci-workflows/.github/workflows/pr-conventions.yml@prod
+
+  ci:
+    name: ci
+    permissions:
+      contents: read
+    uses: deltapag/ci-workflows/.github/workflows/ci-node.yml@prod
