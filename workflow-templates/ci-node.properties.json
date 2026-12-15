@@ -1,0 +1,7 @@
+{
+  "name": "CI Node",
+  "description": "CI Node e pr-conventions em pull request para prod e sandbox. Reaponte o PR de trabalho para sandbox.",
+  "iconName": "octicon package",
+  "categories": ["continuous-integration", "JavaScript"],
+  "filePatterns": ["^package\\.json$"]
+}

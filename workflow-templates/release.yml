@@ -1,0 +1,28 @@
+# Roda no push do merge em prod e em sandbox.
+# prod publica vX.Y.Z. sandbox publica vX.Y.Z-sandbox.N.
+# contents: write permite ao workflow reutilizável criar a tag.
+# Pessoas e agentes não criam a tag e não fazem merge.
+# A referência @prod é provisória: fixe em uma tag de release ou em um SHA
+# assim que existir uma versão publicada.
+# Não use pull_request_target.
+name: Release
+
+on:
+  push:
+    branches:
+      - prod
+      - sandbox
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    permissions:
+      contents: write
+    uses: deltapag/ci-workflows/.github/workflows/release.yml@prod

@@ -1,0 +1,7 @@
+{
+  "name": "CDK diff",
+  "description": "Diff de CDK e pr-conventions em pull request para prod e sandbox. OIDC só no job de diff.",
+  "iconName": "octicon cloud",
+  "categories": ["continuous-integration", "TypeScript"],
+  "filePatterns": ["^cdk\\.json$"]
+}

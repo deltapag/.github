@@ -1,0 +1,7 @@
+{
+  "name": "SAM validate",
+  "description": "Validação SAM e pr-conventions em pull request para prod e sandbox.",
+  "iconName": "octicon rocket",
+  "categories": ["continuous-integration"],
+  "filePatterns": ["^samconfig\\.toml$", "^template\\.yaml$"]
+}

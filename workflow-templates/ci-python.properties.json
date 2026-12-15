@@ -1,0 +1,7 @@
+{
+  "name": "CI Python",
+  "description": "CI Python e pr-conventions em pull request para prod e sandbox. Reaponte o PR de trabalho para sandbox.",
+  "iconName": "octicon beaker",
+  "categories": ["continuous-integration", "Python"],
+  "filePatterns": ["^pyproject\\.toml$", "^requirements\\.txt$"]
+}
