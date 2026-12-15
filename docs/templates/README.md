@@ -2,7 +2,7 @@
 
 Estes arquivos não estão ativos. `CODEOWNERS` e `dependabot.yml` só valem no caminho que o GitHub lê (`.github/` ou, no caso de `CODEOWNERS`, também a raiz e `docs/CODEOWNERS`). Este diretório não é nenhum desses caminhos.
 
-`labels.yml` é um catálogo. Este pull request não cria label na organização nem em repositório nenhum.
+O `labels.yml` deste diretório é um catálogo antigo e não cria label. A lista canônica fica na raiz do repositório.
 
 O branch padrão dos repositórios de produto é `prod`. O pull request de trabalho mira `sandbox`. Dependabot, no modelo abaixo, também mira `sandbox`. Se um PR de dependência abrir contra `prod`, `pr-conventions` falha e o destino precisa ser reapontado.
 
@@ -16,7 +16,7 @@ Copie para `.github/dependabot.yml` e ajuste o `directory` de cada ecossistema. 
 
 ## labels.yml
 
-O catálogo separa tipo, prioridade, área e status. A cor é o hexadecimal de seis dígitos que a API de labels aceita. Aplicar o catálogo é um passo posterior, fora deste repositório.
+Catálogo antigo, separado em tipo, prioridade, área e status. Os formulários de issue e os templates de pull request não usam estes nomes. A lista canônica está em [`labels.yml`](../../labels.yml) e o guia em [templates e labels](../templates-e-labels.md). Nenhum dos dois arquivos cria label sozinho.
 
 ## README.template.md
 

@@ -1,0 +1,64 @@
+# Templates e labels
+
+Os formulários de issue, os templates de pull request e a lista de labels ficam na raiz deste repositório. Ele é público e é o padrão de community health da organização. O GitHub usa esses arquivos no repositório que não tem o próprio arquivo do mesmo tipo.
+
+A precedência, aqui e nos outros repositórios, é a pasta `.github/`, depois a raiz, depois `docs/`. Os modelos ativos não ficam em `.github/ISSUE_TEMPLATE` nem em `.github/pull_request_template.md`: um arquivo lá esconde o da raiz.
+
+## Issues
+
+`ISSUE_TEMPLATE/` tem sete formulários e `config.yml`. `blank_issues_enabled` é `false`: não há issue em branco. Vulnerabilidade não entra em issue pública. O caminho está em [SECURITY.md](../SECURITY.md).
+
+O campo Card Jira pede a chave em maiúsculas, como `DPDEV-123`. Não cole a URL do Jira. A `labels:` de cada formulário só usa nome que existe em `labels.yml`.
+
+| Arquivo | Uso | Labels |
+| --- | --- | --- |
+| `01-bug.yml` | Algo não funciona | `🐛 bug`, `🧐 triagem` |
+| `02-regressao.yml` | Funcionava e quebrou | `🐛 bug`, `💥 regressão`, `🧐 triagem` |
+| `03-feature.yml` | Funcionalidade nova | `✨ feature`, `🧐 triagem` |
+| `04-performance.yml` | Lentidão ou consumo | `⚡️ performance`, `🧐 triagem` |
+| `05-docs.yml` | Documentação | `📝 docs` |
+| `06-refactor.yml` | Débito técnico | `♻️ refactor` |
+| `07-ui-ux.yml` | Interface e acessibilidade | `💄 ui/ux`, `🧐 triagem` |
+
+## Pull requests
+
+`pull_request_template.md` é o seletor. A primeira linha dele é `<!-- pr-template:default -->`. Esse marcador não é um tipo.
+
+`PULL_REQUEST_TEMPLATE/` tem um arquivo por tipo. A primeira linha é `<!-- pr-template:<tipo> -->`. O tipo é `feature`, `bugfix`, `hotfix`, `chore` ou `other`.
+
+| Branch | Template | Label |
+| --- | --- | --- |
+| `feat/` | `feature.md` | `✨ feature` |
+| `fix/` | `bugfix.md` | `🐛 bug` |
+| `chore/` | `chore.md` | `🔧 chore` |
+| qualquer outro prefixo | `other.md` | `🔀 outros` |
+
+Não há branch `hotfix/`, `feature/` nem `main`. O template `hotfix.md` só entra quando o corpo traz `<!-- pr-template:hotfix -->`. A label desse caso é `🚑️ hotfix`. A branch continua `fix/`, criada a partir de `sandbox`.
+
+O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Promoção não usa estes templates.
+
+A branch leva a chave Jira, como `feat/DPDEV-123-short-slug`. O corpo leva `Card Jira: DPDEV-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Exemplo: `✨ (billing): add invoice export`. Não use `✨ feat:`.
+
+O modelo de branch está em [branches e releases](branches-e-releases.md). A chave está em [Jira](jira.md). O título está em [commits e gitmoji](commits-gitmoji.md).
+
+## Regra do que é obrigatório
+
+Vale para o corpo do pull request:
+
+- Toda seção cujo título começa com `## ` é obrigatória, salvo se o título termina com `(opcional)`.
+- Todo item `- [ ]` é obrigatório, salvo se o texto do item termina com `(opcional)`.
+- Seção opcional pode ser apagada. Item opcional pode ficar desmarcado.
+- O sufixo é exatamente `(opcional)`, no fim, sem ponto depois.
+- Comentário HTML não entra no título nem no texto do item.
+
+O script que valida o template deve implementar exatamente esta regra. Não use estrela no título nem no item para marcar obrigatoriedade.
+
+## Labels
+
+`labels.yml`, na raiz, é a lista canônica de nome, cor e descrição. Este repositório não cria label. Quem for aplicar o catálogo usa estes nomes, sem acrescentar `security` nem `no-auto-merge`.
+
+A label `dependencies` não tem emoji. O Dependabot usa esse nome.
+
+`docs/templates/labels.yml` é um catálogo antigo, com outros nomes. Os formulários não usam esse arquivo.
+
+Não coloque neste repositório identificador de conta, hostname interno, IP, e-mail, nome de pessoa ou URL do Jira.

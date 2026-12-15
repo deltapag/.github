@@ -1,0 +1,126 @@
+name: "✨ Funcionalidade"
+description: "Pedido de comportamento novo. Comece pelo problema, não pela solução."
+title: "✨ "
+labels: ["✨ feature", "🧐 triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Descreva o problema primeiro. A solução proposta vem depois.
+        Não cole segredo, dado de cliente ou dado de cartão.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: checkboxes
+    id: pre-check
+    attributes:
+      label: Antes de abrir
+      options:
+        - label: Busquei nas issues abertas e não encontrei este pedido
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Quem é afetado e o que não consegue fazer hoje.
+      placeholder: Quando eu tento concluir a operação, não há como revisar o valor antes de confirmar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+      description: Como deveria funcionar, e a desvantagem que você já considerou.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo de melhoria
+      options:
+        - Funcionalidade nova
+        - Melhoria de experiência
+        - Experiência de desenvolvimento
+        - Integração com serviço externo
+        - Tipagem ou API pública
+        - Internacionalização
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impacto
+      options:
+        - Seria útil
+        - "Importante, economiza trabalho"
+        - "Bloqueante, não dá para seguir sem isso"
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como DPDEV-123. Não cole a URL do Jira.
+      placeholder: DPDEV-123
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Opcional.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      description: Opcional. Condições observáveis para considerar pronto.
+      placeholder: |
+        - Dado um estado, quando a pessoa age, então o resultado é este.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Introduz breaking change?
+      description: Opcional.
+      options:
+        - Não
+        - Sim
+        - Não sei
+    validations:
+      required: false
+
+  - type: textarea
+    id: adoption
+    attributes:
+      label: Adoção e migração
+      description: Opcional. Como quem usa passa a conhecer a mudança.
+    validations:
+      required: false
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Exemplos
+      description: Opcional. Rascunho de tela, texto ou pseudo-código. Sem dado real.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribuição
+      description: Opcional.
+      options:
+        - label: Quero implementar esta funcionalidade
+          required: false

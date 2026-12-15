@@ -1,0 +1,90 @@
+name: "💄 Interface"
+description: "Problema visual, de uso, de responsividade ou de acessibilidade."
+title: "💄 "
+labels: ["💄 ui/ux", "🧐 triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Diga a tela e o que está errado. O print é obrigatório.
+        Não cole dado de cliente, dado de cartão nem credencial na imagem.
+
+        Campo marcado como opcional pode ficar em branco.
+
+  - type: input
+    id: screen
+    attributes:
+      label: Tela ou componente
+      placeholder: tela de confirmação, botão de envio
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que está errado
+      description: O que a pessoa vê e o que deveria ver.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Prints ou gravação
+      description: Arraste a imagem. Se puder, mostre o estado atual e o esperado.
+    validations:
+      required: true
+
+  - type: input
+    id: jira
+    attributes:
+      label: Card Jira
+      description: Opcional. Chave em maiúsculas, como DPDEV-123. Não cole a URL do Jira.
+      placeholder: DPDEV-123
+    validations:
+      required: false
+
+  - type: dropdown
+    id: devices
+    attributes:
+      label: Onde acontece
+      description: Opcional. Pode marcar mais de um.
+      multiple: true
+      options:
+        - Desktop
+        - Mobile
+        - Tablet
+        - Modo escuro
+    validations:
+      required: false
+
+  - type: input
+    id: client
+    attributes:
+      label: Navegador ou app e versão
+      description: Opcional.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: a11y
+    attributes:
+      label: Acessibilidade
+      description: Opcional. Marque o que o problema envolve.
+      options:
+        - label: Contraste de cores
+          required: false
+        - label: Navegação por teclado ou foco
+          required: false
+        - label: Leitor de tela
+          required: false
+        - label: Tamanho de fonte ou zoom
+          required: false
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Opcional.
+    validations:
+      required: false
