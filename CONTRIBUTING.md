@@ -7,7 +7,7 @@ Este guia é o padrão da organização. O repositório que tiver o próprio arq
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
 - [Rulesets](docs/rulesets.md), para uma pessoa aplicar depois do plano GitHub Team
-- [Padrão de README](docs/readme-padrao.md)
+- [Padrão de README e de docs](docs/readme-padrao.md)
 - [Templates e labels](docs/templates-e-labels.md)
 
 ## Idioma

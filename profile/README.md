@@ -43,7 +43,7 @@ Guias deste repositório:
 - [Compartilhamento de segredos](https://github.com/deltapag/.github/blob/prod/docs/compartilhamento-de-segredos.md)
 - [Jira e o pull request](https://github.com/deltapag/.github/blob/prod/docs/jira.md)
 - [Rulesets](https://github.com/deltapag/.github/blob/prod/docs/rulesets.md)
-- [Padrão de README](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
+- [Padrão de README e de docs](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
 - [Templates e labels](https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md)
 
 ## Segurança
