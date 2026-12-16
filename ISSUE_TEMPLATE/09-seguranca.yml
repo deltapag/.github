@@ -12,12 +12,12 @@ body:
         Este formulário é só para hardening e assunto não sensível.
         Não cole prova de conceito, credencial, dado de cliente ou dado de cartão.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: checkboxes
     id: acknowledgment
     attributes:
-      label: Confirmação
+      label: "🤝 Confirmação"
       options:
         - label: Esta issue é pública e o relato não traz vulnerabilidade explorável
           required: true
@@ -27,7 +27,7 @@ body:
   - type: textarea
     id: topic
     attributes:
-      label: Assunto
+      label: "🔒️ Assunto"
       description: Hardening ou melhoria, sem passo explorável.
     validations:
       required: true
@@ -35,7 +35,7 @@ body:
   - type: input
     id: location
     attributes:
-      label: Onde
+      label: "📍 Onde"
       description: Arquivo, módulo ou superfície, sem dado sensível.
     validations:
       required: true
@@ -43,7 +43,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: O que mudar
+      label: "🔧 O que mudar"
       description: A melhoria proposta, em termos gerais.
     validations:
       required: true
@@ -51,8 +51,8 @@ body:
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -60,7 +60,7 @@ body:
   - type: textarea
     id: notes
     attributes:
-      label: Notas
-      description: Opcional. Contexto não sensível.
+      label: "📝 Notas (opcional)"
+      description: Contexto não sensível.
     validations:
       required: false

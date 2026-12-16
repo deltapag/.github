@@ -9,12 +9,12 @@ body:
         Descreva o defeito sem colar segredo, dado de cliente ou dado de cartão.
         Vulnerabilidade não entra em issue pública. O caminho está no SECURITY.md.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: checkboxes
     id: pre-check
     attributes:
-      label: Antes de abrir
+      label: "✅ Antes de abrir"
       options:
         - label: Busquei nas issues abertas e não encontrei uma igual
           required: true
@@ -24,7 +24,7 @@ body:
   - type: textarea
     id: current-behavior
     attributes:
-      label: Comportamento atual
+      label: "💥 Comportamento atual"
       description: O que acontece hoje, em poucas frases.
       placeholder: Ao concluir a operação, a tela fica em branco em vez de mostrar o resultado.
     validations:
@@ -33,7 +33,7 @@ body:
   - type: textarea
     id: expected-behavior
     attributes:
-      label: Comportamento esperado
+      label: "🎯 Comportamento esperado"
       description: O que deveria acontecer.
     validations:
       required: true
@@ -41,7 +41,7 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: Passos para reproduzir
+      label: "👣 Passos para reproduzir"
       description: Passos numerados, com o resultado de cada um.
       value: |
         1.
@@ -53,19 +53,19 @@ body:
   - type: dropdown
     id: severity
     attributes:
-      label: Severidade
+      label: "🚑️ Severidade"
       options:
-        - "Bloqueante, sem contorno"
-        - "Crítico, afeta uma função principal"
-        - "Moderado, existe contorno"
-        - "Cosmético, visual ou texto"
+        - "🔥 Bloqueante, sem contorno"
+        - "🚑️ Crítico, afeta uma função principal"
+        - "🩹 Moderado, existe contorno"
+        - "🎨 Cosmético, visual ou texto"
     validations:
       required: true
 
   - type: dropdown
     id: frequency
     attributes:
-      label: Frequência
+      label: "🔁 Frequência"
       options:
         - Sempre
         - Intermitente
@@ -76,7 +76,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Commit, tag ou branch
+      label: "🔖 Commit, tag ou branch"
       description: Ponto em que o defeito aparece. Ambiente é local, sandbox ou prod.
       placeholder: sandbox, commit abc1234
     validations:
@@ -85,7 +85,7 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: Ambiente
+      label: "🧱 Ambiente"
       description: Onde aconteceu. Não cole segredo nem dado de cliente.
       value: |
         - Ambiente (local, sandbox ou prod):
@@ -99,8 +99,8 @@ body:
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -108,8 +108,8 @@ body:
   - type: input
     id: reproduction
     attributes:
-      label: Reprodução mínima
-      description: Opcional. Link público, sem dado real.
+      label: "🔗 Reprodução mínima (opcional)"
+      description: Link público, sem dado real.
       placeholder: https://
     validations:
       required: false
@@ -117,16 +117,16 @@ body:
   - type: textarea
     id: code
     attributes:
-      label: Código ou configuração
-      description: Opcional. Trecho mínimo que dispara o problema.
+      label: "🧑‍💻 Código ou configuração (opcional)"
+      description: Trecho mínimo que dispara o problema.
     validations:
       required: false
 
   - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: Opcional. Remova token, senha e dado pessoal antes de colar.
+      label: "🔊 Logs (opcional)"
+      description: Remova token, senha e dado pessoal antes de colar.
       render: shell
     validations:
       required: false
@@ -134,24 +134,23 @@ body:
   - type: textarea
     id: solution
     attributes:
-      label: Possível solução
-      description: Opcional. Palpite de causa ou de correção.
+      label: "💡 Possível solução (opcional)"
+      description: Palpite de causa ou de correção.
     validations:
       required: false
 
   - type: textarea
     id: context
     attributes:
-      label: Contexto
-      description: Opcional. Print ou observação que ajude a reproduzir.
+      label: "📎 Contexto (opcional)"
+      description: Print ou observação que ajude a reproduzir.
     validations:
       required: false
 
   - type: checkboxes
     id: contribute
     attributes:
-      label: Contribuição
-      description: Opcional.
+      label: "🙋 Contribuição (opcional)"
       options:
         - label: Quero abrir um pull request com a correção
           required: false

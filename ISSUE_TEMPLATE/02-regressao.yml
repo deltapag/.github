@@ -9,12 +9,12 @@ body:
         Confirme que a quebra não é uma mudança intencional já descrita em pull request recente.
         Não cole segredo, dado de cliente ou dado de cartão.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: checkboxes
     id: pre-check
     attributes:
-      label: Antes de abrir
+      label: "✅ Antes de abrir"
       options:
         - label: Conferi os pull requests recentes e isto não parece mudança intencional
           required: true
@@ -24,7 +24,7 @@ body:
   - type: input
     id: last-working
     attributes:
-      label: Último ponto em que funcionava
+      label: "✅ Último ponto em que funcionava"
       description: Commit, tag ou pull request.
       placeholder: "commit abc1234 ou pull request 30"
     validations:
@@ -33,7 +33,7 @@ body:
   - type: input
     id: first-broken
     attributes:
-      label: Primeiro ponto com o problema
+      label: "💥 Primeiro ponto com o problema"
       description: Commit, tag ou pull request.
       placeholder: "commit def5678 ou pull request 32"
     validations:
@@ -42,7 +42,7 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: O que mudou
+      label: "🔀 O que mudou"
       description: Comportamento entre os dois pontos, em poucas frases.
     validations:
       required: true
@@ -50,7 +50,7 @@ body:
   - type: textarea
     id: steps
     attributes:
-      label: Passos para reproduzir
+      label: "👣 Passos para reproduzir"
       description: Passos numerados, com o resultado de cada um.
       value: |
         1.
@@ -62,7 +62,7 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: Ambiente
+      label: "🧱 Ambiente"
       description: Onde a regressão aparece. Não cole segredo nem dado de cliente.
       value: |
         - Ambiente (local, sandbox ou prod):
@@ -76,8 +76,8 @@ body:
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -85,8 +85,8 @@ body:
   - type: input
     id: suspect
     attributes:
-      label: Commit ou pull request suspeito
-      description: Opcional. Aponte o candidato se já investigou.
+      label: "🕵️ Commit ou pull request suspeito (opcional)"
+      description: Aponte o candidato se já investigou.
       placeholder: "abc1234 ou pull request 32"
     validations:
       required: false
@@ -94,8 +94,7 @@ body:
   - type: dropdown
     id: workaround
     attributes:
-      label: Existe contorno?
-      description: Opcional.
+      label: "🩹 Existe contorno? (opcional)"
       options:
         - "Sim, voltando ao ponto anterior"
         - "Sim, com mudança de configuração"
@@ -106,8 +105,8 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: Opcional. Remova token, senha e dado pessoal antes de colar.
+      label: "🔊 Logs (opcional)"
+      description: Remova token, senha e dado pessoal antes de colar.
       render: shell
     validations:
       required: false
