@@ -23,6 +23,7 @@ flowchart TD
 - Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha.
 - Promoção para produção é um pull request `sandbox` → `prod`, com merge commit, sem squash. O merge commit preserva os commits de `sandbox`, então `prod` e `sandbox` não divergem. Esse PR não é reapontado para `sandbox`.
 - Não existem `hotfix/`, `release/` nem `feature/`.
+- Não use prefixo de ferramenta de IA (`ai/`, `claude/`, `codex/`, `copilot/`, `cursor/` e afins). Agente também usa `feat/`, `fix/` ou `chore/`, como na base rule de git do `ai-setup`.
 - Correção urgente de produção: branch `fix/` a partir de `sandbox`, passagem rápida por `sandbox`, depois a promoção para `prod`. Não se abre branch a partir de `prod`.
 - Agentes não fazem commit, merge nem tag em `prod` ou `sandbox`. Quem faz merge é uma pessoa. Quem cria a tag é o workflow de release, depois do merge.
 

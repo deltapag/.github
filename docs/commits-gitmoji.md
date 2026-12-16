@@ -47,6 +47,10 @@ Inválidos:
 📝 (org): Add pull request template.
 ```
 
+## Agentes de IA
+
+A base rule `git-commits` e a skill `emojicommit` do `ai-setup` só usam o formato `<emoji> <tipo>:` quando o repositório não documenta convenção própria. Nos repositórios da organização vale este documento: `<gitmoji> [(escopo)]: <assunto>`. Use o gitmoji da [especificação](https://gitmoji.dev), com o seletor de variação quando ele existe (`🔒️`, `🚑️`, `⚡️`). Agente não faz commit em `prod` nem em `sandbox`: só prepara o stage e quem commita é uma pessoa.
+
 Não coloque atribuição de ferramenta no commit: sem `Co-authored-by` gerado por assistente, sem `Generated with` e sem trailer de IA.
 
 ## Como validar no repositório
