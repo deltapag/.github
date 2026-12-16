@@ -6,9 +6,13 @@ Este arquivo só entra quando a primeira linha do corpo é o marcador pr-templat
 Título = commit do squash (gitmoji):  🚑️ [(escopo)]: <assunto no imperativo, em inglês>
 Exemplo: 🚑️ (checkout): stop duplicate charge     ·  sem ponto final, sem a chave Jira
 Mudança MÍNIMA. Refactor e melhoria vão em outro PR.
+Os títulos ⭐ do bugfix.md estão todos aqui: o validador do quality-harness trata branch fix/ como bugfix.
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
+
+## ⭐ 📋 Resumo
+<!-- O que estava quebrado em produção e o que esta correção faz, em uma ou duas frases. -->
 
 ## ⭐ 🚨 Incidente
 <!-- Sem dado de cliente. -->
@@ -22,13 +26,13 @@ Comentário HTML não conta como conteúdo.
 ## ⭐ 🔍 Causa raiz
 <!-- Pode ser preliminar. O detalhe vai no postmortem. -->
 
-## ⭐ 🩹 Correção mínima aplicada
-<!-- O que mudou, em poucas linhas. -->
+## ⭐ 🩹 Correção aplicada
+<!-- A correção mínima: o que mudou, em poucas linhas. -->
 
 ## ⭐ ⏪️ Plano de rollback
 <!-- Como desfazer em minutos se piorar. -->
 
-## ⭐ 🧪 Como foi validado
+## ⭐ 🧪 Como validar
 <!-- Evidência em sandbox e, se couber, local. -->
 
 ## ⭐ 🎫 Card

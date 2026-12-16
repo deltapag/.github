@@ -56,6 +56,17 @@ O estilo é o mesmo do quality-harness do `ai-setup`, cujo `pr-template.cjs` pro
 
 Um validador pode usar qualquer um dos dois marcadores: a estrela marca o obrigatório e o sufixo marca o opcional. Os templates mantêm os dois coerentes.
 
+### Compatibilidade com o validador do quality-harness
+
+O `pr-template.cjs` instalado pelo `ai-setup` lê o template do próprio repositório e aplica estas regras, que os templates daqui respeitam:
+
+- Seção ⭐ do template que some do corpo é erro.
+- Seção ⭐ com caixas: item `- [ ] ⭐` desmarcado é erro. Sem item ⭐, ao menos uma caixa precisa estar marcada.
+- Seção ⭐ sem caixas: linha `- Campo:` vazia é erro, e seção sem conteúdo é erro.
+- O tipo sai do prefixo da branch. `fix/` é sempre bugfix, então `hotfix.md` contém todos os títulos ⭐ de `bugfix.md`.
+- PR cuja origem é tronco (`sandbox`) ou bot não é validado. É o caso da promoção.
+- A label `🤖 ia-assistida` entra quando a tabela 🤖 Uso de IA tem ferramenta ou modelo preenchido.
+
 ## Labels
 
 `labels.yml`, na raiz, é a lista canônica de nome, cor e descrição. Este repositório não cria label. Quem for aplicar o catálogo usa estes nomes, sem acrescentar `security` nem `no-auto-merge`.
@@ -68,7 +79,7 @@ Grupos:
 | Área | `🏗️ infra`, `👷 ci`, `✅ testes`, `🗃️ banco de dados`, `💳 pci-dss`, `🔐 lgpd` |
 | Prioridade | `🔥 prioridade/alta`, `🟡 prioridade/media`, `🟢 prioridade/baixa` |
 | Fluxo | `🧐 triagem`, `🚧 em andamento`, `👀 precisa-review`, `⛔ bloqueado`, `❓ dúvida`, `🎫 sem-card` |
-| Release | `🧪 release/sandbox`, `🚀 release/prod`, `💣 breaking-change` |
+| Release | `🔖 release`, `🧪 release/sandbox`, `🚀 release/prod`, `💣 breaking-change` |
 | Comunidade | `🙋 ajuda bem-vinda`, `🌱 good first issue`, `🗑️ wontfix`, `👥 duplicada`, `🤖 ia-assistida` |
 
 A label `dependencies` não tem emoji. O Dependabot usa esse nome.
