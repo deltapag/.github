@@ -20,4 +20,8 @@ Catálogo antigo, separado em tipo, prioridade, área e status. Os formulários 
 
 ## README.template.md
 
-Esqueleto do `README.md` de produto. Copie para a raiz do repositório de destino e troque os placeholders. Os títulos de nível 2 são fixos: o check de CI procura essa grafia, nesta ordem. O guia está em [padrão de README](../readme-padrao.md). O GitHub não aplica este arquivo sozinho.
+Esqueleto do `README.md` de produto. Copie para a raiz do repositório de destino e troque os placeholders. Os oito títulos de nível 2 são linhas exatas: o check casa a linha inteira, sem emoji nessa linha. O guia está em [padrão de README e de docs](../readme-padrao.md). O GitHub não aplica este arquivo sozinho.
+
+## docs/
+
+Esqueleto da pasta `docs/` de produto. Copie o conteúdo de `docs/` deste diretório para `docs/` no repositório de destino. `api.md` é (opcional). O restante é obrigatório. O mesmo guia descreve a cópia.
