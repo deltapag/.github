@@ -208,7 +208,7 @@ O detalhe está em `docs/seguranca-e-dados.md`.
 
 ## Convenções (opcional)
 
-🧭 Branch `feat/`, `fix/` ou `chore/` com a chave Jira (`feat/{JIRA_KEY}-123-short-slug`), criada a partir de `sandbox`. Título de PR e commit: `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Templates de PR e issue, e labels, vêm do repositório `.github` da organização.
+🧭 Branch `feat/`, `fix/` ou `chore/` com a chave Jira (`feat/{JIRA_KEY}-123-short-slug`), criada a partir de `sandbox`. Correção urgente: `hotfix/`, a partir de `prod`, com PR para `prod` e back-merge para `sandbox`. Título de PR e commit: `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Identificador em inglês; comentário e docs podem ser em português. Templates de PR e issue, e labels, vêm do repositório `.github` da organização.
 
 ## Contribuir (opcional)
 

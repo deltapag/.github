@@ -2,6 +2,7 @@
 # Ao abrir um PR de feat/fix/chore, o GitHub mira prod (branch padrão).
 # Mude o destino para sandbox. Se continuar em prod, pr-conventions falha.
 # Promoção é outro PR: sandbox -> prod, merge commit, sem squash.
+# hotfix/ sai de prod e abre PR para prod; depois, back-merge prod -> sandbox.
 # id-token: write só no job de plan, para a role OIDC.
 # A referência @prod é provisória: fixe em uma tag de release ou em um SHA
 # assim que existir uma versão publicada.

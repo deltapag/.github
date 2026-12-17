@@ -5,6 +5,7 @@
 ```mermaid
 flowchart TD
   dev["feat/ fix/ chore/ criadas a partir de sandbox"]
+  hot["hotfix/ criada a partir de prod"]
   sb["sandbox: teste e staging"]
   prd["prod: produção e branch padrão"]
   pre["pré-release vX.Y.Z-sandbox.N"]
@@ -12,6 +13,8 @@ flowchart TD
 
   dev -->|"pull request, squash"| sb
   sb -->|"pull request, merge commit"| prd
+  hot -->|"pull request, squash"| prd
+  prd -->|"back-merge, merge commit"| sb
   sb -->|"push, release.yml"| pre
   prd -->|"push, release.yml"| rel
 ```
@@ -19,12 +22,15 @@ flowchart TD
 ## Regras
 
 - Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. Ela nasce de `sandbox`.
+- Correção urgente de produção usa `hotfix/`, criada a partir de `prod`. Exemplo: `hotfix/ABC-123-short-slug`. O PR vai para `prod`, por squash.
 - O pull request de trabalho entra em `sandbox` por squash. O título do PR é o assunto gitmoji e vira o commit do squash.
 - Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha.
 - Promoção para produção é um pull request `sandbox` → `prod`, com merge commit, sem squash. O merge commit preserva os commits de `sandbox`, então `prod` e `sandbox` não divergem. Esse PR não é reapontado para `sandbox`.
-- Não existem `hotfix/`, `release/` nem `feature/`.
+- Só `sandbox` (promoção) e `hotfix/` abrem pull request para `prod`. Qualquer outra origem faz `pr-conventions` falhar.
+- Depois do merge do hotfix, abra o back-merge: pull request `prod` → `sandbox`, com merge commit. Sem ele, a próxima promoção desfaz a correção ou gera conflito. O back-merge não precisa de chave Jira.
+- Não existem `release/`, `feature/`, `bugfix/` nem `main`.
 - Não use prefixo de ferramenta de IA (`ai/`, `claude/`, `codex/`, `copilot/`, `cursor/` e afins). Agente também usa `feat/`, `fix/` ou `chore/`, como na base rule de git do `ai-setup`.
-- Correção urgente de produção: branch `fix/` a partir de `sandbox`, passagem rápida por `sandbox`, depois a promoção para `prod`. Não se abre branch a partir de `prod`.
+- Só `hotfix/` nasce de `prod`. Bug sem urgência continua em `fix/`, pela `sandbox`.
 - Agentes não fazem commit, merge nem tag em `prod` ou `sandbox`. Quem faz merge é uma pessoa. Quem cria a tag é o workflow de release, depois do merge.
 
 ## Release
@@ -46,8 +52,9 @@ O modelo de workflow está em `workflow-templates/release.yml`. A referência `@
 
 | Branch | Ambiente | Tag | Quem faz o merge |
 | --- | --- | --- | --- |
-| `prod` | Produção. É o branch padrão. | `vX.Y.Z` | Pessoa, no PR `sandbox` → `prod`, merge commit |
-| `sandbox` | Teste e staging | `vX.Y.Z-sandbox.N` | Pessoa, no PR da branch de trabalho, squash |
-| `feat/`, `fix/`, `chore/` | Desenvolvimento | nenhuma | Não recebe merge. É a origem do PR |
+| `prod` | Produção. É o branch padrão. | `vX.Y.Z` | Pessoa, no PR `sandbox` → `prod` (merge commit) ou `hotfix/` → `prod` (squash) |
+| `sandbox` | Teste e staging | `vX.Y.Z-sandbox.N` | Pessoa, no PR da branch de trabalho (squash) ou no back-merge `prod` → `sandbox` (merge commit) |
+| `feat/`, `fix/`, `chore/` | Desenvolvimento | nenhuma | Não recebe merge. Origem do PR para `sandbox` |
+| `hotfix/` | Correção urgente | nenhuma | Não recebe merge. Origem do PR para `prod` |
 
 Os rulesets que sustentam este modelo, e os comandos para renomear um branch antigo para `prod`, estão em [rulesets](rulesets.md). Eles dependem do plano GitHub Team e não são aplicados por este repositório.

@@ -30,7 +30,7 @@ export PROD_MERGE_TEAM_ID="<id-numerico>"
 
 ## 2. Ruleset de `sandbox`
 
-Exige pull request, squash, histórico linear, checks, e bloqueia force-push e exclusão da branch. Não restringe quem faz o merge além de quem já tem permissão de escrita.
+Exige pull request, squash ou merge commit, checks, e bloqueia force-push e exclusão da branch. O merge commit existe para o back-merge `prod` → `sandbox` depois de um hotfix. Não restringe quem faz o merge além de quem já tem permissão de escrita.
 
 ```bash
 gh api --method POST /orgs/deltapag/rulesets --input - <<'JSON'
@@ -52,11 +52,10 @@ gh api --method POST /orgs/deltapag/rulesets --input - <<'JSON'
   "rules": [
     {"type": "deletion"},
     {"type": "non_fast_forward"},
-    {"type": "required_linear_history"},
     {
       "type": "pull_request",
       "parameters": {
-        "allowed_merge_methods": ["squash"],
+        "allowed_merge_methods": ["squash", "merge"],
         "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": false,
         "require_last_push_approval": false,
@@ -80,13 +79,13 @@ gh api --method POST /orgs/deltapag/rulesets --input - <<'JSON'
 JSON
 ```
 
-Histórico linear fica só em `sandbox`. `prod` não usa essa regra: a promoção é um merge commit.
+Nenhum dos dois troncos exige histórico linear: a promoção e o back-merge são merge commits. O PR de trabalho continua entrando por squash, por convenção e pelo template.
 
 Repositórios críticos, que pedem dois reviews, devem ter um ruleset de repositório mais estrito. O ruleset da organização pede um review.
 
 ## 3. Ruleset de `prod`
 
-Exige pull request com merge commit, checks, e bloqueia force-push e exclusão. A regra `update` impede push direto. Só o time em `PROD_MERGE_TEAM_ID` contorna o ruleset, e apenas via pull request (`bypass_mode: pull_request`). Esse time não ganha push direto nem force-push.
+Exige pull request com merge commit (promoção) ou squash (hotfix), checks, e bloqueia force-push e exclusão. A regra `update` impede push direto. Só o time em `PROD_MERGE_TEAM_ID` contorna o ruleset, e apenas via pull request (`bypass_mode: pull_request`). Esse time não ganha push direto nem force-push.
 
 O comando falha se `PROD_MERGE_TEAM_ID` não for um número. Isso é intencional.
 
@@ -128,7 +127,7 @@ gh api --method POST /orgs/deltapag/rulesets --input - <<JSON
     {
       "type": "pull_request",
       "parameters": {
-        "allowed_merge_methods": ["merge"],
+        "allowed_merge_methods": ["merge", "squash"],
         "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": false,
         "require_last_push_approval": false,

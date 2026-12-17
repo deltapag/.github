@@ -1,6 +1,6 @@
 # Commits e gitmoji
 
-O assunto do commit segue este formato, com o assunto em inglês:
+O assunto do commit segue este formato, em português ou inglês:
 
 ```text
 <gitmoji> [(escopo)]: <assunto no imperativo>
@@ -10,7 +10,7 @@ O corpo, quando existe, fica em português e separado do assunto por uma linha e
 
 ## Regras do assunto
 
-- Inglês, modo imperativo, começando com letra minúscula.
+- Português ou inglês, modo imperativo, começando com letra minúscula (acento vale: `é`, `ç`).
 - No máximo 72 caracteres. A contagem é só do assunto, depois de `:` e do espaço.
 - Sem ponto final.
 - O escopo é opcional, minúsculo, entre parênteses: `(org)`, `(ci)`, `(billing)`.
@@ -33,23 +33,24 @@ O gitmoji do assunto define o SemVer que `release.yml` publica. O modelo de tag 
 ## Exemplos
 
 ```text
-📝 (org): add pull request template
+📝 (org): adiciona template de pull request
 ✨ (billing): add invoice export
-💥 (api): remove legacy charge endpoint
-🐛 (checkout): fix tax rounding
+💥 (api): remove endpoint legado de cobrança
+🐛 (checkout): corrige arredondamento de imposto
+🚑️ (checkout): impede cobrança duplicada
 ```
 
 Inválidos:
 
 ```text
-✨ feat: add invoice export
+✨ feat: adiciona exportação de fatura
 🐛 fix: fix tax rounding
-📝 (org): Add pull request template.
+📝 (org): Adiciona template de pull request.
 ```
 
 ## Agentes de IA
 
-A base rule `git-commits` e a skill `emojicommit` do `ai-setup` só usam o formato `<emoji> <tipo>:` quando o repositório não documenta convenção própria. Nos repositórios da organização vale este documento: `<gitmoji> [(escopo)]: <assunto>`. Use o gitmoji da [especificação](https://gitmoji.dev), com o seletor de variação quando ele existe (`🔒️`, `🚑️`, `⚡️`). Agente não faz commit em `prod` nem em `sandbox`: só prepara o stage e quem commita é uma pessoa.
+A base rule `git-commits` e a skill `emojicommit` do `ai-setup` seguem este mesmo formato: `<gitmoji> [(escopo)]: <assunto>`, em português ou inglês. Use o gitmoji da [especificação](https://gitmoji.dev), com o seletor de variação quando ele existe (`🔒️`, `🚑️`, `⚡️`). Agente não faz commit em `prod` nem em `sandbox`: só prepara o stage e quem commita é uma pessoa.
 
 Não coloque atribuição de ferramenta no commit: sem `Co-authored-by` gerado por assistente, sem `Generated with` e sem trailer de IA.
 
@@ -66,7 +67,7 @@ module.exports = {
   parserPreset: {
     parserOpts: {
       headerPattern:
-        /^(\p{Extended_Pictographic}\uFE0F?)(?: \(([a-z0-9._/-]+)\))?: ([a-z].{0,71})$/u,
+        /^(\p{Extended_Pictographic}\uFE0F?)(?: \(([a-z0-9._/-]+)\))?: (\p{Ll}.{0,71})$/u,
       headerCorrespondence: ["type", "scope", "subject"],
     },
   },
@@ -136,7 +137,7 @@ for line in open(path, encoding="utf-8"):
 
 forbidden = re.compile(r"^\S+ [A-Za-z][A-Za-z0-9]*:")
 pattern = re.compile(
-    r"^(?:[^\x00-\x7F]+)(?: \([a-z0-9._/-]+\))?: (?P<subject>[a-z].*)$"
+    r"^(?:[^\x00-\x7F]+)(?: \([a-z0-9._/-]+\))?: (?P<subject>[a-zà-öø-ÿ].*)$"
 )
 
 if not header:
@@ -150,7 +151,7 @@ match = pattern.match(header)
 if match is None:
     sys.exit(
         "Assunto fora do formato: gitmoji, escopo opcional, "
-        "': ', imperativo em inglês com inicial minúscula."
+        "': ', imperativo com inicial minúscula."
     )
 subject = match.group("subject")
 if subject.endswith("."):
