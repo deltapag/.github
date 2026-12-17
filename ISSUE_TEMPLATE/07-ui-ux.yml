@@ -9,12 +9,12 @@ body:
         Diga a tela e o que está errado. O print é obrigatório.
         Não cole dado de cliente, dado de cartão nem credencial na imagem.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: input
     id: screen
     attributes:
-      label: Tela ou componente
+      label: "🖼️ Tela ou componente"
       placeholder: tela de confirmação, botão de envio
     validations:
       required: true
@@ -22,7 +22,7 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: O que está errado
+      label: "❓ O que está errado"
       description: O que a pessoa vê e o que deveria ver.
     validations:
       required: true
@@ -30,7 +30,7 @@ body:
   - type: textarea
     id: screenshots
     attributes:
-      label: Prints ou gravação
+      label: "📸 Prints ou gravação"
       description: Arraste a imagem. Se puder, mostre o estado atual e o esperado.
     validations:
       required: true
@@ -38,8 +38,8 @@ body:
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -47,8 +47,8 @@ body:
   - type: dropdown
     id: devices
     attributes:
-      label: Onde acontece
-      description: Opcional. Pode marcar mais de um.
+      label: "📍 Onde acontece (opcional)"
+      description: Pode marcar mais de um.
       multiple: true
       options:
         - Desktop
@@ -61,16 +61,15 @@ body:
   - type: input
     id: client
     attributes:
-      label: Navegador ou app e versão
-      description: Opcional.
+      label: "🌐 Navegador ou app e versão (opcional)"
     validations:
       required: false
 
   - type: checkboxes
     id: a11y
     attributes:
-      label: Acessibilidade
-      description: Opcional. Marque o que o problema envolve.
+      label: "♿️ Acessibilidade (opcional)"
+      description: Marque o que o problema envolve.
       options:
         - label: Contraste de cores
           required: false
@@ -84,7 +83,6 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: Proposta
-      description: Opcional.
+      label: "💡 Proposta (opcional)"
     validations:
       required: false

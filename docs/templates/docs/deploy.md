@@ -36,6 +36,12 @@ flowchart LR
 2. A promoção é um pull request de `sandbox` para `prod`, com merge commit, sem squash.
 3. A tag de `prod` é a release. A tag de `sandbox` é a pré-release.
 
+## Hotfix
+
+1. Correção urgente sai de `prod` numa branch `hotfix/`, com a chave Jira.
+2. O pull request vai para `prod`, por squash. O merge publica a release `vX.Y.Z` com patch.
+3. Logo depois, o back-merge `prod` → `sandbox`, com merge commit, leva a correção para o tronco de teste.
+
 A preencher: qual workflow cria a tag e o que precisa estar verde antes da promoção.
 
 ## Rollback

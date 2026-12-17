@@ -9,12 +9,12 @@ body:
         Use para débito técnico, limpeza, atualização de dependência ou mudança de estrutura.
         Não cole segredo nem dado de cliente.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: dropdown
     id: motivation
     attributes:
-      label: Motivação
+      label: "🤔 Motivação"
       options:
         - Manutenibilidade ou legibilidade
         - Remover código morto
@@ -29,7 +29,7 @@ body:
   - type: textarea
     id: area
     attributes:
-      label: Área afetada
+      label: "🗺️ Área afetada"
       description: Módulo, pacote ou diretório.
       placeholder: módulo de cobrança, pacote de cliente HTTP
     validations:
@@ -38,7 +38,7 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Situação atual
+      label: "📍 Situação atual"
       description: O que está ruim e qual o custo de deixar assim.
     validations:
       required: true
@@ -46,7 +46,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: Proposta
+      label: "💡 Proposta"
       description: O que muda por dentro, sem alterar o comportamento externo.
     validations:
       required: true
@@ -54,8 +54,8 @@ body:
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -63,24 +63,23 @@ body:
   - type: textarea
     id: plan
     attributes:
-      label: Plano incremental
-      description: Opcional. Passos que podem virar pull requests separados.
+      label: "🪜 Plano incremental (opcional)"
+      description: Passos que podem virar pull requests separados.
     validations:
       required: false
 
   - type: textarea
     id: risks
     attributes:
-      label: Riscos e mitigação
-      description: Opcional.
+      label: "⚠️ Riscos e mitigação (opcional)"
     validations:
       required: false
 
   - type: checkboxes
     id: guarantees
     attributes:
-      label: Garantias
-      description: Opcional. Marque só o que já for verdade.
+      label: "🛡️ Garantias (opcional)"
+      description: Marque só o que já for verdade.
       options:
         - label: Não altera comportamento externo nem API pública
           required: false

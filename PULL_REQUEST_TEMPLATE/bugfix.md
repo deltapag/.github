@@ -1,61 +1,65 @@
 <!-- pr-template:bugfix -->
 <!--
-Bugfix. Branch fix/ a partir de sandbox. Pull request para sandbox, squash.
-Título: <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>. Sem ponto final.
-Exemplo: 🐛 (checkout): fix tax rounding
-A chave Jira vai na branch e na seção Card. O título não leva a chave.
-Seção cujo título começa com ## é obrigatória, salvo se termina com (opcional).
-Item - [ ] é obrigatório, salvo se o texto termina com (opcional).
+🐛 BUGFIX: branch `fix/…` criada a partir de `sandbox`. PR para `sandbox`, merge por squash.
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: 🐛 (checkout): corrige arredondamento de imposto     ·  sem ponto final, sem a chave Jira
+Correção urgente de produção? Use uma branch hotfix/ a partir de prod, com o template Hotfix.
+⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
 
-## Resumo
+## ⭐ 📋 Resumo
 <!-- Qual defeito foi corrigido, em uma ou duas frases. -->
 
-## Card
+## ⭐ 🎫 Card
 <!-- Complete o número. Chave em maiúsculas, como ABC-123. Pode citar a issue: Fixes #123. -->
 Card Jira: ABC-
 
-## Causa raiz
+## ⭐ 🔍 Causa raiz
 <!-- Por que o defeito acontecia. Não basta escrever que foi corrigido. -->
 
-## Correção
+## ⭐ 🩹 Correção aplicada
 <!-- O que mudou e por que isso resolve. -->
 
-## Como validar
+## ⭐ 🧪 Como validar
 <!-- Passos que reproduziam o defeito e agora mostram o comportamento correto. -->
+1.
+2.
 
-## Destino
-- [ ] Branch `fix/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
+## ⭐ 🌳 Destino
+- [ ] ⭐ 🌱 Branch `fix/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
 
-## Checklist
-- [ ] Teste de regressão que falhava antes e passa agora, ou o repositório não tem suíte e isso está nas notas
-- [ ] Checks obrigatórios verdes
-- [ ] Nenhum segredo, token ou dado pessoal no diff
-- [ ] Identificadores novos estão em inglês, ou este pull request não introduz identificador
-- [ ] Migração de banco revisada, se houver (opcional)
+## ⭐ ✅ Checklist
+- [ ] ⭐ 🧪 Teste de regressão que falhava antes e passa agora, ou o repositório não tem suíte e isso está nas notas
+- [ ] ⭐ 💚 Checks obrigatórios verdes
+- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+- [ ] 🗃️ Migração de banco revisada e reversível, se houver (opcional)
+- [ ] 📝 Documentação atualizada, se o comportamento documentado mudou (opcional)
 
-## Dados sensíveis (opcional)
-<!-- Se o pull request toca dado de cartão, autenticação, criptografia ou log, descreva o tipo de dado e o mascaramento. Não cole dado real, segredo nem identificador de conta. -->
+## 💳 Escopo PCI DSS / LGPD (opcional)
+<!-- Preencha se o PR toca dado de cartão, dado pessoal, autenticação, criptografia ou log. Não cole dado real, segredo nem identificador de conta. -->
+- [ ] Não toca dado de cartão, dado pessoal, autenticação, criptografia nem log (opcional)
+- [ ] Toca: descrevo abaixo onde o dado trafega ou é armazenado, o que é logado e como é mascarado (opcional)
 
-## Efeitos colaterais (opcional)
+## ⚠️ Efeitos colaterais / áreas afetadas (opcional)
 <!-- Áreas que também mudam de comportamento. -->
 
-## Logs e evidências (opcional)
+## 🔊 Logs e evidências (opcional)
 <!-- Sem token, senha ou dado pessoal. -->
 
-## Antes e depois (opcional)
+## 📸 Antes × depois (opcional)
 
-## Notas para quem revisa (opcional)
+## 💡 Notas para quem revisa (opcional)
 
-## Uso de IA (opcional)
+## 🤖 Uso de IA (opcional)
 <!-- Preencha só se usou IA. Apague as linhas que não se aplicam. O commit não leva trailer de atribuição. -->
 
 | Tarefa | Ferramenta | Modelo | Como ajudou |
 | --- | --- | --- | --- |
-| Diagnóstico | | | |
-| Análise de logs | | | |
-| Correção | | | |
-| Teste de regressão | | | |
+| 🧐 Diagnóstico / causa raiz | | | |
+| 🔊 Análise de logs / stack trace | | | |
+| 🩹 Correção | | | |
+| 🧪 Teste de regressão | | | |
 
-- [ ] A causa raiz foi confirmada por uma pessoa, não só sugerida pela IA (opcional)
+- [ ] 🤖 A causa raiz foi confirmada por uma pessoa, não só sugerida pela IA (opcional)

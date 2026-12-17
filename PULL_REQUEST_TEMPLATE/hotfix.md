@@ -1,71 +1,78 @@
 <!-- pr-template:hotfix -->
 <!--
-Hotfix. Não existe branch hotfix/. A branch é fix/ a partir de sandbox.
-Este arquivo só entra quando a primeira linha do corpo é o marcador pr-template:hotfix.
-Mudança mínima. Refactor e melhoria vão em outro pull request.
-Título: <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>. Sem ponto final.
-Exemplo: 🚑️ (checkout): stop duplicate charge
-Pull request de trabalho para sandbox, squash. A promoção seguinte é sandbox para prod, com merge commit.
-Seção cujo título começa com ## é obrigatória, salvo se termina com (opcional).
-Item - [ ] é obrigatório, salvo se o texto termina com (opcional).
+🚑️ HOTFIX: correção urgente de produção. Branch `hotfix/…` criada a partir de `prod`. PR para `prod`, merge por squash.
+Depois do merge, abra o back-merge `prod` → `sandbox` (merge commit) para a correção chegar ao tronco de teste.
+Título = commit do squash (gitmoji):  🚑️ [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: 🚑️ (checkout): impede cobrança duplicada     ·  sem ponto final, sem a chave Jira
+Mudança MÍNIMA. Refactor e melhoria vão em outro PR, pela `sandbox`.
+Os títulos ⭐ do bugfix.md também estão aqui, para o template valer se a branch for tratada como correção comum.
+⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
 
-## Incidente
-<!-- Identificador do incidente, severidade e início. Sem dado de cliente. -->
+## ⭐ 📋 Resumo
+<!-- O que estava quebrado em produção e o que esta correção faz, em uma ou duas frases. -->
 
-## Impacto
-<!-- Quem foi afetado e desde quando, sem dado pessoal. -->
+## ⭐ 🚨 Incidente
+<!-- Sem dado de cliente. -->
+- Identificador do incidente:
+- Severidade:
+- Início:
 
-## Causa raiz
-<!-- Pode ser preliminar. -->
+## ⭐ 💥 Impacto
+<!-- Quem foi afetado, quanto e desde quando, sem dado pessoal. -->
 
-## Correção mínima
-<!-- O que mudou, em poucas linhas. -->
+## ⭐ 🔍 Causa raiz
+<!-- Pode ser preliminar. O detalhe vai no postmortem. -->
 
-## Rollback
-<!-- Como desfazer se piorar. -->
+## ⭐ 🩹 Correção aplicada
+<!-- A correção mínima: o que mudou, em poucas linhas. -->
 
-## Como foi validado
-<!-- Evidência em sandbox e, se couber, local. -->
+## ⭐ ⏪️ Plano de rollback
+<!-- Como desfazer em minutos se piorar: a tag estável anterior e os passos. -->
 
-## Card
+## ⭐ 🧪 Como validar
+<!-- Evidência local ou em ambiente isolado. Produção não é ambiente de teste. -->
+
+## ⭐ 🎫 Card
 <!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
 Card Jira: ABC-
 
-## Destino
-- [ ] Branch `fix/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
-- [ ] A promoção seguinte, de `sandbox` para `prod`, será merge commit, sem squash
+## ⭐ 🌳 Destino
+- [ ] ⭐ 🌱 Branch `hotfix/` criada a partir de `prod`, destino `prod`, merge por squash
+- [ ] ⭐ 🔀 Back-merge `prod` → `sandbox` (merge commit) aberto logo depois do merge
 
-## Checklist
-- [ ] O diff contém só o necessário para estancar o problema
-- [ ] O rollback está documentado e é viável
-- [ ] Pelo menos uma pessoa do time revisou
-- [ ] Nenhum segredo, token ou dado pessoal no diff
-- [ ] Identificadores novos estão em inglês, ou este pull request não introduz identificador
-- [ ] Teste de regressão incluído, ou issue aberta para incluir depois (opcional)
-- [ ] Migração de banco revisada, se houver (opcional)
+## ⭐ ✅ Checklist
+- [ ] ⭐ 🩹 O diff contém só o necessário para estancar o problema
+- [ ] ⭐ ⏪️ Rollback documentado e viável
+- [ ] ⭐ 👥 Revisado por pelo menos uma pessoa do time responsável
+- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+- [ ] 🧪 Teste de regressão incluído, ou issue aberta para incluir depois (opcional)
+- [ ] 🗃️ Migração de banco revisada e reversível, se houver (opcional)
 
-## Dados sensíveis (opcional)
-<!-- Se o pull request toca dado de cartão, autenticação, criptografia ou log, descreva o tipo de dado e o mascaramento. Não cole dado real, segredo nem identificador de conta. -->
+## 💳 Escopo PCI DSS / LGPD (opcional)
+<!-- Preencha se o PR toca dado de cartão, dado pessoal, autenticação, criptografia ou log. Não cole dado real, segredo nem identificador de conta. -->
+- [ ] Não toca dado de cartão, dado pessoal, autenticação, criptografia nem log (opcional)
+- [ ] Toca: descrevo abaixo onde o dado trafega ou é armazenado, o que é logado e como é mascarado (opcional)
 
-## Monitoramento depois do deploy (opcional)
-<!-- O que acompanhar depois da promoção. Sem URL interna. -->
+## 📈 Monitoramento pós-deploy (opcional)
+<!-- Painéis, alertas e métricas para acompanhar depois do deploy. Sem URL interna. -->
 
-## Postmortem (opcional)
+## 📝 Postmortem (opcional)
 <!-- Link público ou data prevista. Sem dado de cliente. -->
 
-## Logs e evidências (opcional)
+## 🔊 Logs e evidências (opcional)
 <!-- Sem token, senha ou dado pessoal. -->
 
-## Uso de IA (opcional)
-<!-- Em correção urgente, revise o que a IA produziu antes de pedir review. O commit não leva trailer de atribuição. -->
+## 🤖 Uso de IA (opcional)
+<!-- Em hotfix, revise o que a IA produziu com atenção redobrada. Apague as linhas que não se aplicam. O commit não leva trailer de atribuição. -->
 
 | Tarefa | Ferramenta | Modelo | Como ajudou |
 | --- | --- | --- | --- |
-| Triagem | | | |
-| Hipótese de causa | | | |
-| Correção | | | |
-| Comunicação | | | |
+| 🔊 Triagem de logs / alertas | | | |
+| 🧐 Hipótese de causa | | | |
+| 🩹 Correção | | | |
+| 📝 Rascunho de postmortem / comunicação | | | |
 
-- [ ] A correção sugerida por IA foi validada em sandbox antes da promoção (opcional)
+- [ ] 🤖 A correção sugerida por IA foi validada antes do merge em `prod` (opcional)

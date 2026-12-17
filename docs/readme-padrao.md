@@ -47,6 +47,10 @@ Fileira de exemplo, ainda com placeholder:
 
 O sumário usa ícone. As seções usam tabela, bloco recolhível `<details>`, diagrama Mermaid de placeholder e os avisos `> [!NOTE]` e `> [!WARNING]` em dados sensíveis. O que ainda não se sabe fica `A preencher`.
 
+## Seções extras (opcional)
+
+Depois de `## Links`, o modelo traz seções que podem sair: Estrutura do repositório, Testes e qualidade, Convenções e Contribuir. O título delas termina com `(opcional)`, como nos templates de PR. Seção extra nunca entra entre as oito obrigatórias.
+
 ## Seções obrigatórias
 
 O título de nível 1 é o nome do projeto. A linha seguinte, fora do título, é uma frase: o que o projeto faz.
@@ -69,7 +73,7 @@ Tabela com quatro colunas: nome, obrigatória, descrição e exemplo. A coluna o
 
 ### Ambientes e deploy
 
-Tabela com `sandbox` e `prod`, URL placeholder e o que dispara o deploy. O modelo de branches está em [branches e releases](branches-e-releases.md). Repositório público não escreve id de conta nem hostname interno.
+Tabela com `sandbox` e `prod`, URL placeholder, o formato da tag (`vX.Y.Z-sandbox.N` e `vX.Y.Z`) e o que dispara o deploy. O modelo de branches está em [branches e releases](branches-e-releases.md). Repositório público não escreve id de conta nem hostname interno.
 
 ### Observabilidade e runbook
 

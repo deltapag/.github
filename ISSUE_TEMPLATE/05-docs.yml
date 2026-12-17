@@ -9,26 +9,26 @@ body:
         Correção pequena, como typo ou link quebrado, pode ir direto num pull request.
         Não cole segredo nem dado de cliente.
 
-        Campo marcado como opcional pode ficar em branco.
+        > **Legenda:** campo com <kbd>*</kbd> é **obrigatório**. Campo com *(opcional)* no fim pode ficar em branco.
 
   - type: dropdown
     id: kind
     attributes:
-      label: Tipo
+      label: "🏷️ Tipo"
       options:
-        - Erro de escrita
-        - Conteúdo faltando
-        - Explicação ou exemplo confuso
-        - Conteúdo desatualizado
-        - Link quebrado
-        - Tradução
+        - "✏️ Erro de escrita"
+        - "🕳️ Conteúdo faltando"
+        - "😵 Explicação ou exemplo confuso"
+        - "🗓️ Conteúdo desatualizado"
+        - "🔗 Link quebrado"
+        - "🌐 Tradução"
     validations:
       required: true
 
   - type: input
     id: location
     attributes:
-      label: Página ou arquivo
+      label: "📄 Página ou arquivo"
       description: URL pública ou caminho no repositório.
       placeholder: docs/guia.md
     validations:
@@ -37,15 +37,15 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: O que está errado ou faltando
+      label: "❓ O que está errado ou faltando"
     validations:
       required: true
 
   - type: input
     id: jira
     attributes:
-      label: Card Jira
-      description: Opcional. Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
+      label: "🎫 Card Jira (opcional)"
+      description: Chave em maiúsculas, como ABC-123. Não cole a URL do Jira.
       placeholder: ABC-123
     validations:
       required: false
@@ -53,8 +53,7 @@ body:
   - type: textarea
     id: suggestion
     attributes:
-      label: Sugestão de texto
-      description: Opcional.
+      label: "✍️ Sugestão de texto (opcional)"
       render: markdown
     validations:
       required: false
@@ -62,8 +61,7 @@ body:
   - type: checkboxes
     id: contribute
     attributes:
-      label: Contribuição
-      description: Opcional.
+      label: "🙋 Contribuição (opcional)"
       options:
         - label: Quero abrir o pull request com a correção
           required: false

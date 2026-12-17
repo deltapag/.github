@@ -43,6 +43,10 @@ Substitua `NOME-DO-PROJETO`, `{OWNER}`, `{REPO}`, `{WORKFLOW_FILE}`, `{STACK}`, 
 - [📡 Observabilidade e runbook](#observabilidade-e-runbook)
 - [🛡️ Dados sensíveis](#dados-sensíveis)
 - [🔗 Links](#links)
+- [🗂️ Estrutura do repositório (opcional)](#estrutura-do-repositório-opcional)
+- [✅ Testes e qualidade (opcional)](#testes-e-qualidade-opcional)
+- [🧭 Convenções (opcional)](#convenções-opcional)
+- [🤝 Contribuir (opcional)](#contribuir-opcional)
 
 ## Visão geral
 
@@ -115,10 +119,10 @@ Pré-requisitos: A preencher.
 
 🚀 O que `sandbox` e `prod` são neste projeto. O pull request de trabalho entra em `sandbox` por squash. A promoção é um pull request de `sandbox` para `prod`, com merge commit.
 
-| Ambiente | URL | Disparo do deploy |
-| --- | --- | --- |
-| sandbox | `{url-sandbox}` | A preencher |
-| prod | `{url-prod}` | A preencher |
+| Ambiente | URL | Tag | Disparo do deploy |
+| --- | --- | --- | --- |
+| 🧪 sandbox | `{url-sandbox}` | `vX.Y.Z-sandbox.N` | A preencher |
+| 🚀 prod | `{url-prod}` | `vX.Y.Z` | A preencher |
 
 <details>
 <summary>Promoção e release</summary>
@@ -176,3 +180,36 @@ O detalhe está em `docs/seguranca-e-dados.md`.
 | Documentação | `docs/README.md` |
 | Contrato de API (opcional) | `docs/api.md` |
 | Painéis | A preencher |
+
+<!-- Daqui para baixo, seções (opcional). Apague as que não se aplicam. Elas ficam sempre depois de Links. -->
+
+## Estrutura do repositório (opcional)
+
+🗂️ O que mora em cada pasta de primeiro nível.
+
+```text
+.
+├── src/     # A preencher
+├── test/    # A preencher
+├── infra/   # IaC, se houver
+└── docs/    # arquitetura, ADR, runbook, deploy, dados
+```
+
+## Testes e qualidade (opcional)
+
+✅ O que o CI verifica e como rodar o mesmo na máquina.
+
+| Verificação | Comando | Roda no CI |
+| --- | --- | --- |
+| Testes | `A preencher` | sim |
+| Lint | `A preencher` | sim |
+| Typecheck | `A preencher` | A preencher |
+| Varredura de segredos | workflow `secret-scan` | sim |
+
+## Convenções (opcional)
+
+🧭 Branch `feat/`, `fix/` ou `chore/` com a chave Jira (`feat/{JIRA_KEY}-123-short-slug`), criada a partir de `sandbox`. Correção urgente: `hotfix/`, a partir de `prod`, com PR para `prod` e back-merge para `sandbox`. Título de PR e commit: `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Identificador em inglês; comentário e docs podem ser em português. Templates de PR e issue, e labels, vêm do repositório `.github` da organização.
+
+## Contribuir (opcional)
+
+🤝 Abra o PR para `sandbox` com o template que entra pelo prefixo da branch. Dúvidas: A preencher (canal do time).
