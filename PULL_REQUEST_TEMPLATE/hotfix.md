@@ -1,12 +1,11 @@
 <!-- pr-template:hotfix -->
 <!--
-🚑️ HOTFIX: correção urgente de produção. Não existe branch `hotfix/`.
-A branch é `fix/…`, criada a partir de `sandbox`. PR para `sandbox` por squash; depois, promoção `sandbox` → `prod` com merge commit.
-Este arquivo só entra quando a primeira linha do corpo é o marcador pr-template:hotfix. Não apague o marcador.
-Título = commit do squash (gitmoji):  🚑️ [(escopo)]: <assunto no imperativo, em inglês>
-Exemplo: 🚑️ (checkout): stop duplicate charge     ·  sem ponto final, sem a chave Jira
-Mudança MÍNIMA. Refactor e melhoria vão em outro PR.
-Os títulos ⭐ do bugfix.md estão todos aqui: o validador do quality-harness trata branch fix/ como bugfix.
+🚑️ HOTFIX: correção urgente de produção. Branch `hotfix/…` criada a partir de `prod`. PR para `prod`, merge por squash.
+Depois do merge, abra o back-merge `prod` → `sandbox` (merge commit) para a correção chegar ao tronco de teste.
+Título = commit do squash (gitmoji):  🚑️ [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: 🚑️ (checkout): impede cobrança duplicada     ·  sem ponto final, sem a chave Jira
+Mudança MÍNIMA. Refactor e melhoria vão em outro PR, pela `sandbox`.
+Os títulos ⭐ do bugfix.md também estão aqui, para o template valer se a branch for tratada como correção comum.
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
@@ -30,18 +29,18 @@ Comentário HTML não conta como conteúdo.
 <!-- A correção mínima: o que mudou, em poucas linhas. -->
 
 ## ⭐ ⏪️ Plano de rollback
-<!-- Como desfazer em minutos se piorar. -->
+<!-- Como desfazer em minutos se piorar: a tag estável anterior e os passos. -->
 
 ## ⭐ 🧪 Como validar
-<!-- Evidência em sandbox e, se couber, local. -->
+<!-- Evidência local ou em ambiente isolado. Produção não é ambiente de teste. -->
 
 ## ⭐ 🎫 Card
 <!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
 Card Jira: ABC-
 
 ## ⭐ 🌳 Destino
-- [ ] ⭐ 🌱 Branch `fix/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
-- [ ] ⭐ 🚀 A promoção seguinte, de `sandbox` para `prod`, será merge commit, sem squash
+- [ ] ⭐ 🌱 Branch `hotfix/` criada a partir de `prod`, destino `prod`, merge por squash
+- [ ] ⭐ 🔀 Back-merge `prod` → `sandbox` (merge commit) aberto logo depois do merge
 
 ## ⭐ ✅ Checklist
 - [ ] ⭐ 🩹 O diff contém só o necessário para estancar o problema
@@ -58,7 +57,7 @@ Card Jira: ABC-
 - [ ] Toca: descrevo abaixo onde o dado trafega ou é armazenado, o que é logado e como é mascarado (opcional)
 
 ## 📈 Monitoramento pós-deploy (opcional)
-<!-- Painéis, alertas e métricas para acompanhar depois da promoção. Sem URL interna. -->
+<!-- Painéis, alertas e métricas para acompanhar depois do deploy. Sem URL interna. -->
 
 ## 📝 Postmortem (opcional)
 <!-- Link público ou data prevista. Sem dado de cliente. -->
@@ -76,4 +75,4 @@ Card Jira: ABC-
 | 🩹 Correção | | | |
 | 📝 Rascunho de postmortem / comunicação | | | |
 
-- [ ] 🤖 A correção sugerida por IA foi validada em `sandbox` antes da promoção (opcional)
+- [ ] 🤖 A correção sugerida por IA foi validada antes do merge em `prod` (opcional)

@@ -33,14 +33,15 @@ Cada campo começa com um emoji. Campo opcional termina com `(opcional)` no tít
 | `feat/` | `feature.md` | `✨ feature` |
 | `fix/` | `bugfix.md` | `🐛 bug` |
 | `chore/` | `chore.md` | `🔧 chore` |
+| `hotfix/` | `hotfix.md` | `🚑️ hotfix` |
 | `sandbox` → `prod` | `release.md` | `🚀 release/prod` |
 | qualquer outro prefixo | `other.md` | `🔀 outros` |
 
-Não há branch `hotfix/`, `feature/` nem `main`. O template `hotfix.md` só entra quando o corpo traz `<!-- pr-template:hotfix -->`. A label desse caso é `🚑️ hotfix`. A branch continua `fix/`, criada a partir de `sandbox`.
+Não há branch `feature/`, `bugfix/`, `release/` nem `main`. A branch `hotfix/` nasce de `prod` e abre o PR para `prod`. Depois do merge, o back-merge `prod` → `sandbox` entra com merge commit e não usa template.
 
 O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Ela usa `release.md` (link Promoção no seletor), com o título `🔖 Release vX.Y.Z`. A tag continua sendo criada pelo workflow de release.
 
-A branch leva a chave Jira, como `feat/ABC-123-short-slug`. O corpo leva `Card Jira: ABC-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo, em inglês>`. Exemplo: `✨ (billing): add invoice export`. Não use `✨ feat:`.
+A branch leva a chave Jira, como `feat/ABC-123-short-slug`. O corpo leva `Card Jira: ABC-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `✨ (billing): adiciona exportação de fatura`. Não use `✨ feat:`.
 
 O modelo de branch está em [branches e releases](branches-e-releases.md). A chave está em [Jira](jira.md). O título está em [commits e gitmoji](commits-gitmoji.md).
 
@@ -58,13 +59,13 @@ Um validador pode usar qualquer um dos dois marcadores: a estrela marca o obriga
 
 ### Compatibilidade com o validador do quality-harness
 
-O `pr-template.cjs` instalado pelo `ai-setup` lê o template do próprio repositório e aplica estas regras, que os templates daqui respeitam:
+Há dois validadores: o `pr-template.yml` do `deltapag/ci-workflows`, que lê estes templates e usa o sufixo `(opcional)`, e o `pr-template.cjs` instalado pelo `ai-setup`, que usa a ⭐. Os templates daqui passam nos dois. As regras:
 
 - Seção ⭐ do template que some do corpo é erro.
 - Seção ⭐ com caixas: item `- [ ] ⭐` desmarcado é erro. Sem item ⭐, ao menos uma caixa precisa estar marcada.
 - Seção ⭐ sem caixas: linha `- Campo:` vazia é erro, e seção sem conteúdo é erro.
-- O tipo sai do prefixo da branch. `fix/` é sempre bugfix, então `hotfix.md` contém todos os títulos ⭐ de `bugfix.md`.
-- PR cuja origem é tronco (`sandbox`) ou bot não é validado. É o caso da promoção.
+- O tipo sai do prefixo da branch: `feat/`, `fix/`, `hotfix/`, `chore/`; o resto é other. `hotfix.md` também contém os títulos ⭐ de `bugfix.md`.
+- PR cuja origem é tronco (`sandbox` ou `prod`) ou bot não é validado. É o caso da promoção e do back-merge.
 - A label `🤖 ia-assistida` entra quando a tabela 🤖 Uso de IA tem ferramenta ou modelo preenchido.
 
 ## Labels

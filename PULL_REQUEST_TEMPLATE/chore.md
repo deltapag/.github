@@ -2,8 +2,8 @@
 <!--
 🔧 CHORE: branch `chore/…` criada a partir de `sandbox` (dependências, docs, CI, configuração, tooling, infra).
 PR para `sandbox`, merge por squash.
-Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>
-Exemplo: ⬆️ (deps): bump actions/checkout     ·  sem ponto final, sem a chave Jira
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: ⬆️ (deps): atualiza actions/checkout     ·  sem ponto final, sem a chave Jira
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->

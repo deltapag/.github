@@ -1,8 +1,8 @@
 <!-- pr-template:feature -->
 <!--
 ✨ FEATURE: branch `feat/…` criada a partir de `sandbox`. PR para `sandbox`, merge por squash.
-Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>
-Exemplo: ✨ (billing): add invoice export     ·  sem ponto final, sem a chave Jira
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: ✨ (billing): adiciona exportação de fatura     ·  sem ponto final, sem a chave Jira
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->

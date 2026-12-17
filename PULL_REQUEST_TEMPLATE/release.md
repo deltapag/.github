@@ -2,8 +2,9 @@
 <!--
 🚀 PROMOÇÃO: PR de `sandbox` para `prod`. Merge commit, sem squash. Não reaponte para `sandbox`.
 A tag `vX.Y.Z` é criada pelo workflow de release depois do merge. Pessoa e agente não criam tag.
-Título:  🔖 Release vX.Y.Z     (a versão sai do gitmoji dos commits: 💥 major, ✨ minor, o resto patch)
-Este arquivo entra pelo link "Promoção" do seletor ou pelo marcador pr-template:release na primeira linha.
+Título:  🔖 (release): vX.Y.Z     (a versão sai do gitmoji dos commits: 💥 major, ✨ minor, o resto patch)
+Este arquivo entra pelo link "Promoção" do seletor. O check de template não roda em PR cuja origem é tronco.
+O único outro caminho para prod é hotfix/ (template Hotfix).
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->

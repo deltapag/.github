@@ -1,9 +1,9 @@
 <!-- pr-template:bugfix -->
 <!--
 🐛 BUGFIX: branch `fix/…` criada a partir de `sandbox`. PR para `sandbox`, merge por squash.
-Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>
-Exemplo: 🐛 (checkout): fix tax rounding     ·  sem ponto final, sem a chave Jira
-Correção urgente de produção? Troque o marcador da primeira linha por pr-template:hotfix.
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: 🐛 (checkout): corrige arredondamento de imposto     ·  sem ponto final, sem a chave Jira
+Correção urgente de produção? Use uma branch hotfix/ a partir de prod, com o template Hotfix.
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->

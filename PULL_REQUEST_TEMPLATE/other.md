@@ -1,9 +1,9 @@
 <!-- pr-template:other -->
 <!--
-🔀 OUTROS: a branch não usa `feat/`, `fix/` nem `chore/`.
+🔀 OUTROS: a branch não usa `feat/`, `fix/`, `chore/` nem `hotfix/`.
 Prefira renomear a branch para um desses prefixos. Este template sobra para caso especial, como PR empilhado.
-Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>
-Exemplo: ♻️ (billing): extract tax calculator     ·  sem ponto final, sem a chave Jira
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: ♻️ (billing): extrai calculadora de imposto     ·  sem ponto final, sem a chave Jira
 ⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
@@ -32,7 +32,7 @@ Comentário HTML não conta como conteúdo.
 Card Jira: ABC-
 
 ## ⭐ 🌳 Destino
-- [ ] ⭐ 🌱 Destino conferido: trabalho entra em `sandbox` por squash; promoção de `sandbox` para `prod` é merge commit
+- [ ] ⭐ 🌱 Destino conferido: trabalho entra em `sandbox` por squash; só `sandbox` e `hotfix/` entram em `prod`
 
 ## ⭐ ✅ Checklist
 - [ ] ⭐ 💚 Checks obrigatórios verdes
