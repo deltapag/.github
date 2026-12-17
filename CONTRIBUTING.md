@@ -6,7 +6,7 @@ Este guia é o padrão da organização. O repositório que tiver o próprio arq
 - [Commits e gitmoji](docs/commits-gitmoji.md)
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
-- [Rulesets](docs/rulesets.md), para uma pessoa aplicar depois do plano GitHub Team
+- [Rulesets](docs/rulesets.md), que uma pessoa admin da organização aplica com `scripts/rulesets.sh`
 - [Padrão de README e de docs](docs/readme-padrao.md)
 - [Templates e labels](docs/templates-e-labels.md)
 
@@ -52,4 +52,4 @@ Não faça merge com check vermelho. Não faça force-push em `prod` nem em `san
 
 Não commite `.env` real nem segredo. Referência de segredo e o que fazer num vazamento estão no guia de segredos.
 
-Mudança de infra declara a conta AWS (`350601004467` ou outra), o custo estimado, o que é reversível e o rollback. Migração de banco é revisada. Impacto de LGPD e PCI é considerado. Documentação afetada é atualizada.
+Mudança de infra declara a conta AWS afetada (pelo nome do ambiente, sem publicar o id), o custo estimado, o que é reversível e o rollback. Migração de banco é revisada. Impacto de LGPD e PCI é considerado. Documentação afetada é atualizada.
