@@ -6,7 +6,7 @@ Este guia é o padrão da organização. O repositório que tiver o próprio arq
 - [Commits e gitmoji](docs/commits-gitmoji.md)
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
-- [Rulesets](docs/rulesets.md), para uma pessoa aplicar depois do plano GitHub Team
+- [Rulesets](docs/rulesets.md), que uma pessoa admin da organização aplica com `scripts/rulesets.sh`
 - [Padrão de README e de docs](docs/readme-padrao.md)
 - [Templates e labels](docs/templates-e-labels.md)
 
