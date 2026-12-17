@@ -1,6 +1,6 @@
 # Rulesets da organização
 
-Os rulesets protegem `prod`, `sandbox` e as tags `v*` em todos os repositórios da `deltapag`. Dependem do plano GitHub Team. O script [`scripts/rulesets.sh`](../scripts/rulesets.sh) cria e atualiza os três.
+Os rulesets protegem `prod`, `sandbox` e as tags `v*` em todos os repositórios da `deltapag`, e exigem o check `pr-conventions` onde ele existe. Dependem do plano GitHub Team. O script [`scripts/rulesets.sh`](../scripts/rulesets.sh) cria e atualiza os quatro.
 
 Quem executa é uma pessoa admin da organização, no terminal dela. Um agente não deve executar o script, e nenhum workflow o chama.
 
@@ -24,20 +24,27 @@ O script atualiza cada ruleset pelo nome, sem duplicar. Rodar sem `--ativar` dep
 
 | Ruleset | Alvo | Regra | Quem contorna |
 | --- | --- | --- | --- |
-| `sandbox` | branch `sandbox` | só recebe mudança por pull request, com squash ou merge commit; sem force-push nem exclusão | admin da organização |
-| `prod` | branch `prod` | só recebe mudança por pull request, com merge commit ou squash; sem force-push nem exclusão | admin da organização |
-| `release-tags` | tags `v*` | ninguém cria, move nem apaga | GitHub Actions (app `15368`), que publica pelo `release.yml` |
+| `sandbox` | branch `sandbox`, todos os repositórios | pull request com um review, squash ou merge commit; sem force-push nem exclusão | admin da organização, só dentro de um pull request |
+| `prod` | branch `prod`, todos os repositórios | igual a `sandbox` | admin da organização, só dentro de um pull request |
+| `pr-conventions` | `prod` e `sandbox`, só os repositórios listados no script | check `pr-conventions / Convenções` verde | admin da organização, só dentro de um pull request |
+| `release-tags` | tags `v*`, todos os repositórios | tag publicada não muda nem é apagada | ninguém |
 
-- **Merge commit em `sandbox`:** existe para o back-merge `prod` → `sandbox` depois de um hotfix. O PR de trabalho entra por squash, por convenção.
-- **Merge commit em `prod`:** é o da promoção. O squash serve ao hotfix.
-- **Contorno por admin:** um repositório criado a partir de template precisa unir `prod` e `sandbox` uma vez, com push direto em `prod`. Fora disso, use pull request.
+- **Dois métodos de merge:** o GitHub não escolhe o método pela origem do PR. Squash no trabalho e no hotfix, e merge commit na promoção e no back-merge, continuam sendo responsabilidade de quem faz o merge.
+- **Só `sandbox` e `hotfix/` em `prod`:** quem garante é o check `pr-conventions`. Fora dos repositórios listados, a regra vale por combinado.
+- **Criação de tag:** o ruleset não impede uma pessoa de criar uma tag `v*`. A regra de só o `release.yml` criar vale por combinado.
 - **Repositório ainda em `main`:** não é alvo destes rulesets. Ele passa a ser protegido quando adota `prod` e `sandbox`.
 
-## O que ainda não é exigido
+## Incluir um repositório no `pr-conventions`
 
-**Checks verdes.** Um check obrigatório que não existe no repositório bloqueia todo merge. O nome do check de um workflow reutilizável é `<job do caller> / <job interno>`, como `pr-conventions / Convenções`, e hoje varia entre os repositórios. Antes de exigir, padronize o nome do job nos callers e copie o contexto exato da aba Checks de um pull request. Em `prod`, deixe `strict_required_status_checks_policy` em `false`: depois de uma promoção, `prod` tem um merge commit que `sandbox` não tem, e o modo estrito pediria um back-merge antes de cada promoção.
+Um check obrigatório que não existe no repositório bloqueia todo merge. O nome do check de um workflow reutilizável é `<job do caller> / <job interno>`.
 
-**Aprovação.** Quem abre o pull request não pode aprová-lo. Exija um review só quando cada time tiver pelo menos duas pessoas.
+1. No caller, chame o job de `pr-conventions`, sem outro `name`.
+2. Abra a aba Checks de um pull request e confirme o nome `pr-conventions / Convenções`.
+3. Acrescente o repositório a `CONVENTIONS_REPOS` no script e rode de novo.
+
+O modo estrito fica desligado: depois de uma promoção, `prod` tem um merge commit que `sandbox` não tem, e o modo estrito pediria um back-merge antes de cada promoção.
+
+Repositório crítico, que pede dois reviews, precisa de um ruleset próprio no repositório.
 
 ## Adotar o modelo num repositório que ainda tem o branch antigo
 
