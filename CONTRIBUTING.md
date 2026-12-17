@@ -52,4 +52,4 @@ Não faça merge com check vermelho. Não faça force-push em `prod` nem em `san
 
 Não commite `.env` real nem segredo. Referência de segredo e o que fazer num vazamento estão no guia de segredos.
 
-Mudança de infra declara a conta AWS (`350601004467` ou outra), o custo estimado, o que é reversível e o rollback. Migração de banco é revisada. Impacto de LGPD e PCI é considerado. Documentação afetada é atualizada.
+Mudança de infra declara a conta AWS afetada (pelo nome do ambiente, sem publicar o id), o custo estimado, o que é reversível e o rollback. Migração de banco é revisada. Impacto de LGPD e PCI é considerado. Documentação afetada é atualizada.
