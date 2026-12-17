@@ -20,7 +20,7 @@ Em um repositório da organização, em Actions, New workflow, os arquivos de `w
 
 A referência `@prod` é provisória. Quando existir uma tag de release ou um SHA publicado, o modelo deve apontar para ela. Os modelos não usam `pull_request_target`.
 
-Rulesets e required workflows dependem do plano GitHub Team. Os comandos estão em [docs/rulesets.md](docs/rulesets.md) para uma pessoa executar. Este repositório não altera configuração, label, secret nem variável.
+Rulesets e required workflows dependem do plano GitHub Team. Uma pessoa aplica os rulesets com [`scripts/rulesets.sh`](scripts/rulesets.sh), como explica [docs/rulesets.md](docs/rulesets.md). Nenhum workflow daqui altera configuração, label, secret nem variável.
 
 ## Guias
 
