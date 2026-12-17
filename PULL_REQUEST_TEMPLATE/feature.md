@@ -1,65 +1,68 @@
 <!-- pr-template:feature -->
 <!--
-Feature. Branch feat/ a partir de sandbox. Pull request para sandbox, squash.
-Título: <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>. Sem ponto final.
-Exemplo: ✨ (billing): add invoice export
-A chave Jira vai na branch e na seção Card. O título não leva a chave.
-Seção cujo título começa com ## é obrigatória, salvo se termina com (opcional).
-Item - [ ] é obrigatório, salvo se o texto termina com (opcional).
+✨ FEATURE: branch `feat/…` criada a partir de `sandbox`. PR para `sandbox`, merge por squash.
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: ✨ (billing): adiciona exportação de fatura     ·  sem ponto final, sem a chave Jira
+⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
 
-## Resumo
+## ⭐ 📋 Resumo
 <!-- O que esta funcionalidade entrega, em uma a três frases. -->
 
-## Card
+## ⭐ 🎫 Card
 <!-- Complete o número. Chave em maiúsculas, como ABC-123. Pode citar a issue: Closes #123. -->
 Card Jira: ABC-
 
-## O que foi implementado
-<!-- Liste o que mudou. -->
+## ⭐ 🎯 O que foi implementado
+<!-- Lista das mudanças principais. -->
+-
 
-## Como testar
+## ⭐ 🧪 Como testar
 <!-- Passos numerados e o resultado esperado de cada um. -->
+1.
+2.
 
-## Destino
-- [ ] Branch `feat/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
+## ⭐ 🌳 Destino
+- [ ] ⭐ 🌱 Branch `feat/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
 
-## Checklist
-- [ ] Checks obrigatórios verdes
-- [ ] Testes cobrindo a funcionalidade, ou o repositório não tem suíte e isso está nas notas
-- [ ] Nenhum segredo, token ou dado pessoal no diff
-- [ ] Identificadores novos estão em inglês, ou este pull request não introduz identificador
-- [ ] Documentação atualizada (opcional)
-- [ ] Acessibilidade verificada, se houver interface (opcional)
-- [ ] Migração de banco revisada, se houver (opcional)
-- [ ] Mudança de infra com rollback descrito, se houver (opcional)
+## ⭐ ✅ Checklist
+- [ ] ⭐ 💚 Checks obrigatórios verdes
+- [ ] ⭐ ✅ Testes cobrindo a funcionalidade, ou o repositório não tem suíte e isso está nas notas
+- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+- [ ] 📝 Documentação / README atualizados (opcional)
+- [ ] ♿️ Acessibilidade verificada, se houver interface (opcional)
+- [ ] 🗃️ Migração de banco revisada e reversível, se houver (opcional)
+- [ ] 🏗️ Infra nova em Terraform/CDK, com rollback descrito, se houver (opcional)
 
-## Dados sensíveis (opcional)
-<!-- Se o pull request toca dado de cartão, autenticação, criptografia ou log, descreva o tipo de dado e o mascaramento. Não cole dado real, segredo nem identificador de conta. -->
+## 💳 Escopo PCI DSS / LGPD (opcional)
+<!-- Preencha se o PR toca dado de cartão, dado pessoal, autenticação, criptografia ou log. Não cole dado real, segredo nem identificador de conta. -->
+- [ ] Não toca dado de cartão, dado pessoal, autenticação, criptografia nem log (opcional)
+- [ ] Toca: descrevo abaixo onde o dado trafega ou é armazenado, o que é logado e como é mascarado (opcional)
 
-## Prints (opcional)
+## 📸 Prints / vídeo (opcional)
 
-## Feature flag e rollout (opcional)
+## 🚩 Feature flag e rollout (opcional)
 <!-- Nome da flag, fatia de rollout e quem libera. -->
 
-## Breaking changes (opcional)
-<!-- O que quebra e como migrar. -->
+## 💥 Breaking changes e migração (opcional)
+<!-- O que quebra e como migrar. Breaking change usa 💥 no título. -->
 
-## Performance e observabilidade (opcional)
+## 📈 Performance e observabilidade (opcional)
 <!-- Métrica, log ou painel novo. Sem URL interna. -->
 
-## Notas para quem revisa (opcional)
+## 💡 Notas para quem revisa (opcional)
 
-## Uso de IA (opcional)
-<!-- Preencha só se usou IA. Apague as linhas que não se aplicam. O commit não leva trailer de atribuição. -->
+## 🤖 Uso de IA (opcional)
+<!-- Preencha só se usou IA. Ajuda a calibrar a revisão. Apague as linhas que não se aplicam. O commit não leva trailer de atribuição. -->
 
 | Tarefa | Ferramenta | Modelo | Como ajudou |
 | --- | --- | --- | --- |
-| Implementação | | | |
-| Testes | | | |
-| Interface | | | |
-| Documentação | | | |
-| Revisão do próprio código | | | |
+| 🧑‍💻 Implementação | | | |
+| ✅ Testes | | | |
+| 🎨 Interface / design | | | |
+| 📝 Documentação | | | |
+| 👀 Revisão do próprio código | | | |
 
-- [ ] Todo trecho gerado por IA foi lido e entendido por quem abriu o pull request (opcional)
+- [ ] 🤖 Todo trecho gerado por IA foi lido e entendido por quem abriu o PR (opcional)

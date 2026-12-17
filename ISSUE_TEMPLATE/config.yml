@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Templates, labels e guias
+  - name: "📚 Templates, labels e guias"
     url: https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md
     about: Modelos de issue, pull request e labels. Leia o guia antes de abrir uma issue.
-  - name: Reportar vulnerabilidade em canal privado
+  - name: "🔒️ Reportar vulnerabilidade em canal privado"
     url: https://github.com/deltapag/.github/blob/prod/SECURITY.md
-    about: Não descreva vulnerabilidade em issue pública. Siga o SECURITY.md.
+    about: NUNCA descreva vulnerabilidade em issue pública. Siga o SECURITY.md.
+  - name: "🌳 Branches, commits e releases"
+    url: https://github.com/deltapag/.github/blob/prod/docs/branches-e-releases.md
+    about: Modelo sandbox → prod, gitmoji e tags de release.

@@ -1,55 +1,65 @@
 <!-- pr-template:chore -->
 <!--
-Chore. Branch chore/ a partir de sandbox. Pull request para sandbox, squash.
-Título: <gitmoji> [(escopo)]: <assunto no imperativo, em inglês>. Sem ponto final.
-Exemplo: 🔧 (ci): pin lint workflow actions
-A chave Jira vai na branch e na seção Card. O título não leva a chave.
-Seção cujo título começa com ## é obrigatória, salvo se termina com (opcional).
-Item - [ ] é obrigatório, salvo se o texto termina com (opcional).
+🔧 CHORE: branch `chore/…` criada a partir de `sandbox` (dependências, docs, CI, configuração, tooling, infra).
+PR para `sandbox`, merge por squash.
+Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
+Exemplo: ⬆️ (deps): atualiza actions/checkout     ·  sem ponto final, sem a chave Jira
+⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
 Comentário HTML não conta como conteúdo.
 -->
 
-## Resumo
+## ⭐ 📋 Resumo
 <!-- O que muda, em uma a três frases. -->
 
-## Card
+## ⭐ 🎫 Card
 <!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
 Card Jira: ABC-
 
-## Tipo de tarefa
-<!-- Uma linha: dependências, documentação, CI, configuração, lint, código morto, tooling ou infraestrutura. -->
+## ⭐ 🏷️ Tipo de tarefa
+<!-- Marque um ou mais. -->
+- [ ] ⬆️ Dependências (opcional)
+- [ ] 📝 Documentação (opcional)
+- [ ] 👷 CI / build (opcional)
+- [ ] 🔧 Configuração (opcional)
+- [ ] 🚨 Lint / formatação (opcional)
+- [ ] ⚰️ Remoção de código morto (opcional)
+- [ ] 🙈 Tooling / .gitignore / scripts (opcional)
+- [ ] 🏗️ Infraestrutura (Terraform / CDK / SAM) (opcional)
+- [ ] 🤖 Configuração de agentes de IA (CLAUDE.md, AGENTS.md, skills) (opcional)
 
-## Impacto em runtime
-<!-- Escreva "nenhum" ou descreva o que muda no comportamento da aplicação. -->
+## ⭐ 🦺 Impacto em runtime
+<!-- Marque um. -->
+- [ ] Nenhum: não altera o comportamento da aplicação (opcional)
+- [ ] Altera: explicado em "Notas para quem revisa" (opcional)
 
-## Destino
-- [ ] Branch `chore/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
+## ⭐ 🌳 Destino
+- [ ] ⭐ 🌱 Branch `chore/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
 
-## Checklist
-- [ ] Checks obrigatórios verdes
-- [ ] Nenhum segredo, token ou dado pessoal no diff
-- [ ] Identificadores novos estão em inglês, ou este pull request não introduz identificador
-- [ ] Lockfile conferido: atualizado, ou este repositório não usa lockfile
-- [ ] Changelog da dependência lido, quando a troca é major (opcional)
-- [ ] Migração de banco revisada, se houver (opcional)
-- [ ] Mudança de infra com rollback descrito, se houver (opcional)
+## ⭐ ✅ Checklist
+- [ ] ⭐ 💚 Checks obrigatórios verdes
+- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+- [ ] ⭐ 📌 Lockfile conferido: atualizado junto, ou este repositório não usa lockfile
+- [ ] 📝 Changelog da dependência lido, quando a troca é major (opcional)
+- [ ] 🏗️ Mudança de infra em código, com plano revisado e rollback descrito, se houver (opcional)
+- [ ] 🤖 Skills, regras e prompts para IA escritos em inglês, se houver (opcional)
 
-## Dependências alteradas (opcional)
+## ⬆️ Dependências alteradas (opcional)
 
 | Pacote | De | Para | Motivo |
 | --- | --- | --- | --- |
 | | | | |
 
-## Notas para quem revisa (opcional)
+## 💡 Notas para quem revisa (opcional)
 
-## Uso de IA (opcional)
+## 🤖 Uso de IA (opcional)
 <!-- Preencha só se usou IA. Apague as linhas que não se aplicam. O commit não leva trailer de atribuição. -->
 
 | Tarefa | Ferramenta | Modelo | Como ajudou |
 | --- | --- | --- | --- |
-| Dependências | | | |
-| CI ou build | | | |
-| Documentação | | | |
-| Lint em massa | | | |
+| ⬆️ Upgrade de dependências / migração de API | | | |
+| 👷 Configuração de CI / build | | | |
+| 📝 Documentação | | | |
+| 🚨 Correções de lint em massa | | | |
 
-- [ ] Mudança em massa gerada por IA foi revisada, com os checks verdes (opcional)
+- [ ] 🤖 Mudança em massa gerada por IA revisada por amostragem e com checks verdes (opcional)

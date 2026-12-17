@@ -28,9 +28,9 @@ Cada empresa abaixo tem uma linha sobre a atividade pública.
 
 ## Como trabalhamos
 
-`prod` é produção e o branch padrão. `sandbox` é teste e staging. A branch de trabalho abre pull request para `sandbox` e entra com review. A ida para produção é outro pull request, de `sandbox` para `prod`.
+`prod` é produção e o branch padrão. `sandbox` é teste e staging. A branch de trabalho abre pull request para `sandbox` e entra com review. A ida para produção é outro pull request, de `sandbox` para `prod`. Correção urgente sai de `prod` numa branch `hotfix/` e volta para `sandbox` pelo back-merge.
 
-O assunto do commit usa gitmoji, em inglês e no imperativo. O texto para pessoas fica em português. Cada ambiente recebe a própria tag de release.
+O assunto do commit usa gitmoji, no imperativo, em português ou inglês. O código fica em inglês; comentário, documentação e texto para pessoas podem ser em português. Cada ambiente recebe a própria tag de release.
 
 Segredo não entra no código. O acesso segue o menor privilégio.
 
@@ -43,7 +43,7 @@ Guias deste repositório:
 - [Compartilhamento de segredos](https://github.com/deltapag/.github/blob/prod/docs/compartilhamento-de-segredos.md)
 - [Jira e o pull request](https://github.com/deltapag/.github/blob/prod/docs/jira.md)
 - [Rulesets](https://github.com/deltapag/.github/blob/prod/docs/rulesets.md)
-- [Padrão de README](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
+- [Padrão de README e de docs](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
 - [Templates e labels](https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md)
 
 ## Segurança
