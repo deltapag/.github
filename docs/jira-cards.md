@@ -30,6 +30,7 @@ O vínculo do card com branch e pull request está em [Jira e o pull request](ji
 | 🛟 Suporte - Global | Pedido operacional ou de TI de outra área, não é trabalho de produto | nenhuma | — |
 
 Desempates:
+
 - Muda o que o usuário vê: Story ou Feature. Não muda: Task ou Chore.
 - "Está quebrado": Bug. "Podia ser melhor": Chore se é interno, Story se é visível.
 - Já se sabe o que construir: não é Spike nem Discovery.
@@ -356,6 +357,37 @@ Campos de cada tipo, uma linha cada:
 - Sem cumprimento, sem repetir a descrição do card, sem campo extra.
 - Não comente se a informação já está no último comentário, se nada mudou ou se o card está fechado (exceto Novas Informações).
 - Preview de entrega visual mostra só a tela ou o componente alterado, com antes e depois, e dado de teste.
+
+## Pronto para começar e pronto de verdade
+
+### ▶️ Pronto para começar (Definition of Ready)
+
+Um card só entra na sprint, ou é puxado, quando:
+
+- [ ] tem o tipo certo, título no padrão e, se for Feature ou Story, Epic pai;
+- [ ] tem owner e data (firme ou `ESTIMATIVA`);
+- [ ] o `✅ Critérios de aceite` ou o `✅ Pronto quando` é verificável por outra pessoa;
+- [ ] as dependências estão resolvidas ou viraram card com link;
+- [ ] não tem `❓ Pergunta em aberto` que muda o escopo;
+- [ ] se toca dado sensível, dinheiro ou acesso, a seção `🔒 Segurança e dados` diz a classe do dado ([Classificação de dados](classificacao-de-dados.md));
+- [ ] cabe numa sprint. Se não cabe, quebre.
+
+Spike, Discovery e Suporte só precisam da pergunta ou do pedido claro e do prazo.
+
+### ✅ Pronto de verdade (Definition of Done)
+
+Um card só é fechado quando:
+
+- [ ] cada critério de aceite tem evidência: PR, teste, print ou link;
+- [ ] o código foi revisado e mesclado em `sandbox` com os checks verdes ([Code review](code-review.md));
+- [ ] tem teste para o comportamento novo, e a cobertura não caiu abaixo do mínimo;
+- [ ] contrato de API, README, `docs/` e CHANGELOG foram atualizados quando a mudança é visível;
+- [ ] log, métrica e alerta cobrem o que é novo em produção ([Observabilidade](observabilidade.md));
+- [ ] não sobrou segredo, dado real ou TODO sem card;
+- [ ] foi validado em `sandbox` por quem pediu, quando o card pede validação;
+- [ ] o último comentário diz o que foi entregue e onde.
+
+Story, Task e Chore fecham quando a mudança chega a `sandbox` validada. Bug de produção fecha quando a correção chega a `prod`. A Epic fecha quando o `🎯 Resultado esperado` está em `prod` e já tem a primeira medição.
 
 ## Puxar e iniciar um card
 
