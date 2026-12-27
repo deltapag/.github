@@ -21,7 +21,7 @@ flowchart TD
 
 ## Regras
 
-- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. Ela nasce de `sandbox`.
+- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. A chave do card é recomendada, não obrigatória. Ela nasce de `sandbox`.
 - Correção urgente de produção usa `hotfix/`, criada a partir de `prod`. Exemplo: `hotfix/ABC-123-short-slug`. O PR vai para `prod`, por squash.
 - O pull request de trabalho entra em `sandbox` por squash. O título do PR é o assunto gitmoji e vira o commit do squash.
 - Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha.
@@ -57,4 +57,4 @@ O modelo de workflow está em `workflow-templates/release.yml`. A referência `@
 | `feat/`, `fix/`, `chore/` | Desenvolvimento | nenhuma | Não recebe merge. Origem do PR para `sandbox` |
 | `hotfix/` | Correção urgente | nenhuma | Não recebe merge. Origem do PR para `prod` |
 
-Os rulesets que sustentam este modelo, e os comandos para renomear um branch antigo para `prod`, estão em [rulesets](rulesets.md). Eles dependem do plano GitHub Team e não são aplicados por este repositório.
+Os rulesets que sustentam este modelo, e os comandos para renomear um branch antigo para `prod`, estão em [governança](governanca.md). Uma pessoa admin aplica; nenhum workflow daqui aplica.
