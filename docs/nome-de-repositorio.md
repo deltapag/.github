@@ -4,9 +4,9 @@ A taxonomia da organização (empresa, camada, domínio, time) muda a cada reorg
 
 | Onde | O que guarda |
 | --- | --- |
-| Custom properties da organização | `empresa` (`zoov`, `delta`, `cobrefacil`), `dominio`, `produto`, `tipo`, `criticidade` e `time`. São obrigatórias, filtráveis e podem ser usadas em rulesets. |
+| Custom properties da organização | `company` (`zoov`, `delta`, `cobrefacil`), `product`, `repo_type`, `domain`, `team` e `criticality`. São filtráveis e podem ser usadas em rulesets. A lista e os scripts estão em [governança](governanca.md). |
 | Topics | Busca livre. |
-| `CODEOWNERS` | Quem é dono. |
+| `CODEOWNERS` | Quem aprova. |
 
 Com isso o nome só responde a duas perguntas: de qual produto é, e o que é.
 
@@ -31,7 +31,7 @@ Exemplos: `liquidacao-agenda-worker`, `splitpos-terminal-pos`, `ticketzy-web`, `
 
 ## Produtos
 
-A lista é mantida neste arquivo. Produto novo entra por pull request aqui, antes de o repositório ser criado.
+A lista é mantida neste arquivo e espelhada nos valores de `product` em [`governance/properties.json`](../governance/properties.json). Produto novo entra por pull request nos dois, antes de o repositório ser criado.
 
 - `cobrefacil`
 - `splitpos`
@@ -45,9 +45,12 @@ A lista é mantida neste arquivo. Produto novo entra por pull request aqui, ante
 - `movingpay`
 - `bempaggo`
 - `cadastro`
+- `deltapag`: só para o que é da própria marca, como `deltapag-site`.
 - `plataforma`: o que é compartilhado entre produtos.
 
 ## Tipos
+
+O tipo vai também na propriedade `repo_type`, sem o hífen. Monorepo usa `monorepo`, e os prefixos reservados usam `template`, `poc` e `fork`.
 
 | Sufixo | Uso |
 | --- | --- |
