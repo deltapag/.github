@@ -1,5 +1,5 @@
-# Lista canônica de labels. Este arquivo não cria label.
-# Não incluir security nem no-auto-merge.
+# Labels da organização deltapag. Fonte: deltapag/.github, arquivo labels.yml.
+# Para criar ou atualizar num repositório: scripts/sync-labels.sh OWNER/REPO
 - name: "🐛 bug"
   color: "d73a4a"
   description: "Algo não funciona"

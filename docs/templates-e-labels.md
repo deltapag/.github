@@ -8,7 +8,7 @@ A precedência, aqui e nos outros repositórios, é a pasta `.github/`, depois a
 
 `ISSUE_TEMPLATE/` tem nove formulários e `config.yml`. `blank_issues_enabled` é `false`: não há issue em branco. Vulnerabilidade explorável não entra em issue pública. O caminho está em [SECURITY.md](../SECURITY.md). O formulário de segurança é só para hardening e assunto não sensível.
 
-Cada campo começa com um emoji. Campo opcional termina com `(opcional)` no título; o GitHub marca o obrigatório com `*`. O campo 🎫 Card Jira pede a chave em maiúsculas, como `ABC-123`. Não cole a URL do Jira. A `labels:` de cada formulário só usa nome que existe em `labels.yml`.
+Cada campo começa com um emoji. Campo opcional termina com `(opcional)` no título; o GitHub marca o obrigatório com `*`. O campo 🎫 Card Jira pede a chave em maiúsculas, como `ABC-123`. O trabalho do time nasce como card no Jira (ver [cards do Jira](jira-cards.md)); a issue no GitHub fica para quem está fora do Jira. Não cole a URL do Jira. A `labels:` de cada formulário só usa nome que existe em `labels.yml`.
 
 | Arquivo | Uso | Labels |
 | --- | --- | --- |
@@ -39,38 +39,34 @@ Cada campo começa com um emoji. Campo opcional termina com `(opcional)` no tít
 
 Não há branch `feature/`, `bugfix/`, `release/` nem `main`. A branch `hotfix/` nasce de `prod` e abre o PR para `prod`. Depois do merge, o back-merge `prod` → `sandbox` entra com merge commit e não usa template.
 
-O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Ela usa `release.md` (link Promoção no seletor), com o título `🔖 Release vX.Y.Z`. A tag continua sendo criada pelo workflow de release.
+O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Ela usa `release.md` (link Promoção no seletor), com o título `🔖 (release): promove sandbox para prod`. A versão aparece no `release-check`, não no título. A tag continua sendo criada pelo workflow de release.
 
-A branch leva a chave Jira, como `feat/ABC-123-short-slug`. O corpo leva `Card Jira: ABC-123`. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `✨ (billing): adiciona exportação de fatura`. Não use `✨ feat:`.
+A chave Jira é recomendada na branch, como `feat/ABC-123-short-slug`, e no corpo, como `Card Jira: ABC-123`. Sem card, a seção 🎫 Card é apagada. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `✨ (billing): adiciona exportação de fatura`. Não use `✨ feat:`.
 
 O modelo de branch está em [branches e releases](branches-e-releases.md). A chave está em [Jira](jira.md). O título está em [commits e gitmoji](commits-gitmoji.md).
 
 ## Regra do que é obrigatório
 
-O estilo é o mesmo do quality-harness do `ai-setup`, cujo `pr-template.cjs` procura a estrela. Vale para o corpo do pull request:
+Vale para o corpo do pull request:
 
-- Seção cujo título começa com `## ⭐` é obrigatória. A seção não pode ser apagada nem ficar vazia.
-- Item `- [ ] ⭐` é obrigatório e precisa ser marcado.
-- Seção e item opcionais terminam com `(opcional)`, sem ponto depois. Seção opcional pode ser apagada. Item opcional pode ficar desmarcado.
-- Em grupo de escolha (como 🏷️ Tipo de tarefa), a seção tem ⭐ e cada opção é `(opcional)`: marque ao menos uma.
-- Depois da estrela vem um emoji que identifica a seção, como `## ⭐ 📋 Resumo`. Comentário HTML não conta como conteúdo.
+- Seção sem `(opcional)` no fim do título é obrigatória. Ela não pode ser apagada nem ficar vazia.
+- Item `- [ ]` sem `(opcional)` no fim precisa ser marcado.
+- Seção opcional pode ser apagada. Item opcional pode ficar desmarcado.
+- Em grupo de escolha (como 🏷️ Tipo de versão), a seção é obrigatória e cada opção é `(opcional)`: marque ao menos uma.
+- Cada título leva um emoji só, que identifica a seção, como `## 📋 Resumo`. Comentário HTML não conta como conteúdo.
 
-Um validador pode usar qualquer um dos dois marcadores: a estrela marca o obrigatório e o sufixo marca o opcional. Os templates mantêm os dois coerentes.
+Os dois validadores seguem essa regra: o `pr-template.yml` do `deltapag/ci-workflows` e o `pr-template.cjs` que o `quality-harness` do `ai-setup` instala.
 
-### Compatibilidade com o validador do quality-harness
-
-Há dois validadores: o `pr-template.yml` do `deltapag/ci-workflows`, que lê estes templates e usa o sufixo `(opcional)`, e o `pr-template.cjs` instalado pelo `ai-setup`, que usa a ⭐. Os templates daqui passam nos dois. As regras:
-
-- Seção ⭐ do template que some do corpo é erro.
-- Seção ⭐ com caixas: item `- [ ] ⭐` desmarcado é erro. Sem item ⭐, ao menos uma caixa precisa estar marcada.
-- Seção ⭐ sem caixas: linha `- Campo:` vazia é erro, e seção sem conteúdo é erro.
-- O tipo sai do prefixo da branch: `feat/`, `fix/`, `hotfix/`, `chore/`; o resto é other. `hotfix.md` também contém os títulos ⭐ de `bugfix.md`.
+- Seção obrigatória do template que some do corpo é erro.
+- Seção obrigatória com caixas: item obrigatório desmarcado é erro. Sem item obrigatório, ao menos uma caixa precisa estar marcada.
+- Seção obrigatória sem caixas: linha `- Campo:` vazia é erro, e seção sem conteúdo é erro.
+- O tipo sai do prefixo da branch: `feat/`, `fix/`, `hotfix/`, `chore/`; o resto é other. `hotfix.md` também contém os títulos obrigatórios de `bugfix.md`.
 - PR cuja origem é tronco (`sandbox` ou `prod`) ou bot não é validado. É o caso da promoção e do back-merge.
 - A label `🤖 ia-assistida` entra quando a tabela 🤖 Uso de IA tem ferramenta ou modelo preenchido.
 
 ## Labels
 
-`labels.yml`, na raiz, é a lista canônica de nome, cor e descrição. Este repositório não cria label. Quem for aplicar o catálogo usa estes nomes, sem acrescentar `security` nem `no-auto-merge`.
+`labels.yml`, na raiz, é a lista canônica de nome, cor e descrição. Para criar ou atualizar num repositório, uma pessoa roda `scripts/sync-labels.sh OWNER/REPO` (o `governance/common/repo.sh` já chama). Quem for aplicar o catálogo usa estes nomes, sem acrescentar `security` nem `no-auto-merge`.
 
 Grupos:
 
@@ -84,7 +80,5 @@ Grupos:
 | Comunidade | `🙋 ajuda bem-vinda`, `🌱 good first issue`, `🗑️ wontfix`, `👥 duplicada`, `🤖 ia-assistida` |
 
 A label `dependencies` não tem emoji. O Dependabot usa esse nome.
-
-`docs/templates/labels.yml` é um catálogo antigo, com outros nomes. Os formulários não usam esse arquivo.
 
 Não coloque neste repositório identificador de conta, hostname interno, IP, e-mail, nome de pessoa ou URL do Jira.

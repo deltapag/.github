@@ -18,8 +18,8 @@
 > 🔀 **Título do PR** = mensagem do commit do squash, no padrão [gitmoji](https://gitmoji.dev/specification):
 > `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `🐛 (checkout): corrige arredondamento`. Não use `🐛 fix:`.
 
-> 🎫 **Jira:** a chave vai na branch (`feat/ABC-123-short-slug`) e no corpo (`Card Jira: ABC-123`). O título não leva a chave.
+> 🎫 **Jira:** a chave é recomendada na branch (`feat/ABC-123-short-slug`) e no corpo (`Card Jira: ABC-123`). O título não leva a chave.
 
 > 🌳 **Destino:** o GitHub sugere `prod`. PR de `feat/`, `fix/` e `chore/` vai para `sandbox`, por squash. A promoção `sandbox` → `prod` é merge commit.
 
-> ⭐ **Obrigatório:** seção ou item com ⭐. Seção ou item com `(opcional)` no fim pode ser apagado ou ficar desmarcado.
+> ✅ **Obrigatório:** seção ou item sem `(opcional)` no fim. Os com `(opcional)` podem ser apagados ou ficar desmarcados.

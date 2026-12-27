@@ -38,7 +38,7 @@ flowchart LR
 
 ## Hotfix
 
-1. Correção urgente sai de `prod` numa branch `hotfix/`, com a chave Jira.
+1. Correção urgente sai de `prod` numa branch `hotfix/`, de preferência com a chave Jira.
 2. O pull request vai para `prod`, por squash. O merge publica a release `vX.Y.Z` com patch.
 3. Logo depois, o back-merge `prod` → `sandbox`, com merge commit, leva a correção para o tronco de teste.
 
