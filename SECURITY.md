@@ -10,11 +10,13 @@ Não descreva a vulnerabilidade neste arquivo nem numa issue. Se o reporte priva
 
 ## Prazos
 
-Estes prazos ainda não estão definidos. São placeholders:
+| Etapa | Prazo |
+| --- | --- |
+| Confirmação de recebimento | até 2 dias úteis |
+| Avaliação inicial e severidade | até 5 dias úteis |
+| Correção ou mitigação | pela severidade: crítica em até 7 dias, alta em até 30, média em até 90 |
 
-- Confirmação de recebimento: `<definir SLA>`
-- Avaliação inicial: `<definir SLA>`
-- Correção ou mitigação: `<definir SLA>`
+Os prazos de correção e a forma de aceitar um risco estão em [Vulnerabilidades e dependências](https://github.com/deltapag/.github/blob/prod/docs/vulnerabilidades-e-dependencias.md). A correção sai por `hotfix/` quando a severidade pede, e o aviso é publicado no Security Advisory quando a versão corrigida chega a produção.
 
 ## Escopo
 
