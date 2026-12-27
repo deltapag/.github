@@ -1,0 +1,16 @@
+// Lint de markdown deste repositório. Regras que brigam com o estilo dos guias ficam desligadas.
+{
+  "config": {
+    "default": true,
+    "MD013": false, // linha longa: os guias usam um parágrafo por linha
+    "MD024": { "siblings_only": true }, // títulos repetidos só entre irmãos (os modelos de card repetem seções)
+    "MD025": false, // modelos de card têm "#" dentro de bloco de exemplo
+    "MD033": { "allowed_elements": ["details", "summary", "picture", "source", "img", "br", "div", "p", "a"] },
+    "MD036": false, // ênfase usada como rótulo
+    "MD041": false, // templates começam por comentário HTML
+    "MD038": false, // `# ` mostra o marcador de título com o espaço
+    "MD060": false
+  },
+  // Templates têm placeholder e espelho no ai-setup: ficam fora.
+  "ignores": ["node_modules/**", ".venv/**", "PULL_REQUEST_TEMPLATE/**", "pull_request_template.md", "docs/templates/**"]
+}

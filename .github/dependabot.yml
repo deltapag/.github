@@ -1,8 +1,11 @@
-# Atualiza as actions deste repositório. Abre o PR no branch padrão.
+# Atualiza as actions deste repositório. Abre o PR em sandbox, que chega a prod na promoção.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    target-branch: sandbox
+    commit-message:
+      prefix: "⬆️ (deps):"
     schedule:
       interval: weekly
     groups:
