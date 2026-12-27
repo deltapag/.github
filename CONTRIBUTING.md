@@ -28,6 +28,14 @@ Padrão da organização `deltapag`. Fonte: [deltapag/.github](https://github.co
 | [Nome de repositório](https://github.com/deltapag/.github/blob/prod/docs/nome-de-repositorio.md) | Formato do nome e custom properties |
 | [Governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md) | Rulesets e configuração de repositório |
 | [Segredos](https://github.com/deltapag/.github/blob/prod/docs/compartilhamento-de-segredos.md) | Como compartilhar e o que fazer num vazamento |
+| [Acessos](https://github.com/deltapag/.github/blob/prod/docs/acessos.md) | Níveis de acesso no GitHub e na AWS, JIT e break-glass |
+| [Classificação de dados](https://github.com/deltapag/.github/blob/prod/docs/classificacao-de-dados.md) | Classes de dado, onde cada uma pode estar e retenção |
+| [Vulnerabilidades e dependências](https://github.com/deltapag/.github/blob/prod/docs/vulnerabilidades-e-dependencias.md) | Prazos de correção, aceite de risco e licenças |
+| [Incidentes e postmortem](https://github.com/deltapag/.github/blob/prod/docs/incidentes.md) | Severidade, papéis, fluxo e postmortem |
+| [Observabilidade](https://github.com/deltapag/.github/blob/prod/docs/observabilidade.md) | Log, métrica, trace, SLO e alerta |
+| [Padrão de API](https://github.com/deltapag/.github/blob/prod/docs/padrao-de-api.md) | Contrato, erro, idempotência e depreciação |
+| [Ciclo de vida de repositório](https://github.com/deltapag/.github/blob/prod/docs/ciclo-de-vida-de-repositorio.md) | Criar, entrar em produção, renomear e arquivar |
+| [Decisões da organização](https://github.com/deltapag/.github/blob/prod/docs/adr/README.md) | Por que os padrões são como são (ADR) |
 
 ## 🌳 Branches
 
@@ -104,7 +112,7 @@ Priorize ORM: Prisma ou Drizzle no Node, SQLAlchemy 2 com Alembic no Python, dri
 
 ## 🔐 Segredos e dados
 
-Não commite `.env` real nem segredo. Não cole dado de cliente, de cartão nem credencial em issue, PR, card ou log. Impacto de LGPD e PCI DSS é considerado em toda mudança que toca dado pessoal ou de pagamento. O caminho para vulnerabilidade está no [SECURITY.md](https://github.com/deltapag/.github/blob/prod/SECURITY.md).
+Não commite `.env` real nem segredo. Não cole dado de cliente, de cartão nem credencial em issue, PR, card ou log. Impacto de LGPD e PCI DSS é considerado em toda mudança que toca dado pessoal ou de pagamento ([Classificação de dados](https://github.com/deltapag/.github/blob/prod/docs/classificacao-de-dados.md)). Valor de segredo de `prod` não passa por pessoa: só a role de runtime lê ([Acessos](https://github.com/deltapag/.github/blob/prod/docs/acessos.md)). O caminho para vulnerabilidade está no [SECURITY.md](https://github.com/deltapag/.github/blob/prod/SECURITY.md).
 
 ## 🤖 Agentes de IA
 

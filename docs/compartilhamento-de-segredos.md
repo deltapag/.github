@@ -2,6 +2,9 @@
 
 Segredo não trafega em chat, e-mail, issue ou pull request. O Git guarda referência, não valor. Nenhum exemplo deste documento é uma credencial real.
 
+> [!IMPORTANT]
+> **Valor de segredo de `prod` não circula entre pessoas, nem pelo cofre.** Só a role de runtime da aplicação lê. Quem precisa trabalhar em `prod` usa a própria credencial SSO, no nível e no JIT de [Acessos](acessos.md). Este guia vale para `dev`, `sandbox` e para o que não mora na AWS.
+
 ## Entre pessoas
 
 Cada time ou projeto tem um cofre compartilhado no 1Password. A pessoa recebe acesso ao cofre. Ela não recebe o valor colado em outro canal.
@@ -43,7 +46,9 @@ O valor em si fica em um destes serviços, sempre com KMS:
 
 | Situação | Onde | Por quê |
 | --- | --- | --- |
-| Segredo compartilhado entre pessoas | 1Password, cofre do time ou do projeto | Acesso por pessoa, sem valor no Git |
+| Segredo compartilhado entre pessoas, fora de `prod` | 1Password, cofre do time ou do projeto | Acesso por pessoa, sem valor no Git |
+| Segredo de serviço na AWS | SSM, pela CLI de segredos do `plataforma-acesso-infra`, com o SSO da pessoa | Ninguém recebe o valor; o nome segue `/{env}/{dominio}/{servico}/{secret\|config}/{nome}` |
+| Segredo de `prod` | Só a role de runtime lê | Nenhuma pessoa vê o valor |
 | Rodar o app na máquina local | `op run --env-file` ou `op inject` | O arquivo versionado só tem a referência |
 | Parâmetro simples de runtime | SSM Parameter Store `SecureString` com KMS | A aplicação lê com a role IAM |
 | Rotação gerenciada, JSON ou integração de serviço | Secrets Manager com KMS | Rotação e formato composto |

@@ -37,6 +37,12 @@ governance/common/set-repo.sh deltapag/tef-api in_production=true product=tef re
 
 `company`, `product` e `repo_type` nascem opcionais: o GitHub só aceita propriedade obrigatória com valor padrão, e não existe produto padrão. Elas passam a obrigatórias depois que todo repositório tiver valor.
 
+Para torná-las obrigatórias:
+
+1. `governance/common/audit.sh deltapag` lista, só lendo, o repositório sem property, sem `CODEOWNERS` ou com nome fora do padrão. Ele sai com 1 enquanto houver pendência.
+2. O time dono preenche com `set-repo.sh`. Repositório sem dono entra na revisão de [ciclo de vida](ciclo-de-vida-de-repositorio.md#-arquivar).
+3. Com o relatório limpo, um owner muda `required` para `true` em `governance/properties.json`, com um `default_value`, e roda `properties.sh`. O GitHub exige o valor padrão. Use um valor sentinela acrescentado à lista, como `a-definir`, que o `audit.sh` trata como pendência. Nunca um produto real, que esconderia a falta.
+
 ## ⚙️ Repositório (qualquer plano)
 
 ```bash
@@ -45,6 +51,7 @@ IN_PRODUCTION=true governance/common/repo.sh deltapag/REPO      # ao entrar em p
 ```
 
 O script configura:
+
 - **Merge:** squash e merge commit, com o título do PR como mensagem e sem rebase. A branch é apagada depois do merge.
 - **Variáveis:** `IN_PRODUCTION` (padrão `false`), `COVERAGE_MIN` 75 e `COVERAGE_MIN_PROD` 85.
 - **Trunks:** `prod` como branch padrão. Avisa se `prod` ou `sandbox` não existem.

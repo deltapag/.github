@@ -32,7 +32,7 @@ Cada empresa abaixo tem uma linha sobre a atividade pública.
 
 O assunto do commit usa gitmoji, no imperativo, em português ou inglês. O código fica em inglês; comentário, documentação e texto para pessoas podem ser em português. Cada ambiente recebe a própria tag de release.
 
-Segredo não entra no código. O acesso segue o menor privilégio.
+Segredo não entra no código, e valor de segredo de produção não passa por pessoa. Cada pessoa usa a própria credencial, no menor privilégio, e acesso de escrita em produção é temporário e aprovado.
 
 As stacks, em linhas gerais, são TypeScript (Next.js e NestJS), Python (FastAPI), Flutter, Terraform, Docker e AWS.
 
@@ -48,6 +48,14 @@ Guias deste repositório:
 - [Governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md)
 - [Padrão de README e de docs](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
 - [Templates e labels](https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md)
+- [Acessos](https://github.com/deltapag/.github/blob/prod/docs/acessos.md)
+- [Classificação de dados](https://github.com/deltapag/.github/blob/prod/docs/classificacao-de-dados.md)
+- [Vulnerabilidades e dependências](https://github.com/deltapag/.github/blob/prod/docs/vulnerabilidades-e-dependencias.md)
+- [Incidentes e postmortem](https://github.com/deltapag/.github/blob/prod/docs/incidentes.md)
+- [Observabilidade](https://github.com/deltapag/.github/blob/prod/docs/observabilidade.md)
+- [Padrão de API](https://github.com/deltapag/.github/blob/prod/docs/padrao-de-api.md)
+- [Ciclo de vida de repositório](https://github.com/deltapag/.github/blob/prod/docs/ciclo-de-vida-de-repositorio.md)
+- [Decisões da organização](https://github.com/deltapag/.github/blob/prod/docs/adr/README.md)
 
 ## Segurança
 
