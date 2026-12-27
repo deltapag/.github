@@ -2,36 +2,36 @@
 <!--
 🚀 PROMOÇÃO: PR de `sandbox` para `prod`. Merge commit, sem squash. Não reaponte para `sandbox`.
 A tag `vX.Y.Z` é criada pelo workflow de release depois do merge. Pessoa e agente não criam tag.
-Título:  🔖 (release): vX.Y.Z     (a versão sai do gitmoji dos commits: 💥 major, ✨ minor, o resto patch)
+Título:  🔖 (release): promove sandbox para prod     (a versão sai do gitmoji dos commits: 💥 major, ✨ minor, o resto patch)
 Este arquivo entra pelo link "Promoção" do seletor. O check de template não roda em PR cuja origem é tronco.
 O único outro caminho para prod é hotfix/ (template Hotfix).
-⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
+Seção e item sem (opcional) no fim são obrigatórios. Os com (opcional) podem ser apagados ou ficar desmarcados.
 Comentário HTML não conta como conteúdo.
 -->
 
-## ⭐ 🔖 Versão
+## 🔖 Versão
 - Versão prevista: vX.Y.Z
 - Última pré-release validada em sandbox: vX.Y.Z-sandbox.N
 - Janela prevista do deploy:
 
-## ⭐ 🏷️ Tipo de versão
+## 🏷️ Tipo de versão
 - [ ] 💥 Major: tem breaking change (opcional)
 - [ ] ✨ Minor: funcionalidade nova compatível (opcional)
 - [ ] 🐛 Patch: só correções e manutenção (opcional)
 
-## ⭐ 📝 O que entra
+## 📝 O que entra
 <!-- PRs e cards incluídos desde a última release de prod. Pode colar o CHANGELOG da versão. -->
 -
 
-## ⭐ 🌳 Destino
-- [ ] ⭐ 🚀 Origem `sandbox`, destino `prod`, merge commit sem squash
+## 🌳 Destino
+- [ ] 🚀 Origem `sandbox`, destino `prod`, merge commit sem squash
 
-## ⭐ ✅ Checklist de release
-- [ ] ⭐ 💚 Checks obrigatórios verdes em `sandbox`
-- [ ] ⭐ 🧪 Pré-release validada em `sandbox` (homologação)
-- [ ] ⭐ 📝 CHANGELOG / release notes revisados contra os PRs reais
-- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
-- [ ] ⭐ 👥 Aprovação de quem responde pelo serviço em produção
+## ✅ Checklist de release
+- [ ] 💚 Checks obrigatórios verdes em `sandbox`
+- [ ] 🧪 Pré-release validada em `sandbox` (homologação)
+- [ ] 📝 CHANGELOG / release notes revisados contra os PRs reais
+- [ ] 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] 👥 Aprovação de quem responde pelo serviço em produção
 - [ ] 📖 README atualizado, se o uso ou o deploy mudou (opcional)
 - [ ] 🗃️ Migrações de banco revisadas e reversíveis, se houver (opcional)
 

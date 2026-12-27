@@ -4,14 +4,14 @@
 Prefira renomear a branch para um desses prefixos. Este template sobra para caso especial, como PR empilhado.
 Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
 Exemplo: ♻️ (billing): extrai calculadora de imposto     ·  sem ponto final, sem a chave Jira
-⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
+Seção e item sem (opcional) no fim são obrigatórios. Os com (opcional) podem ser apagados ou ficar desmarcados.
 Comentário HTML não conta como conteúdo.
 -->
 
-## ⭐ 📋 Resumo
+## 📋 Resumo
 <!-- O que muda, em uma a três frases. -->
 
-## ⭐ 🏷️ Natureza da mudança
+## 🏷️ Natureza da mudança
 <!-- Marque uma e diga, no resumo, por que a branch está fora do prefixo. -->
 - [ ] ⚗️ Experimento / spike (opcional)
 - [ ] ♻️ Refactor (opcional)
@@ -20,24 +20,24 @@ Comentário HTML não conta como conteúdo.
 - [ ] 🌐 Internacionalização (opcional)
 - [ ] 🔀 Outro, explicado no resumo (opcional)
 
-## ⭐ 🤔 Motivação
+## 🤔 Motivação
 <!-- Por que esta mudança é necessária agora. -->
 
-## ⭐ 🧪 Como validar
+## 🧪 Como validar
 <!-- Passos e o resultado esperado. -->
 1.
 
-## ⭐ 🎫 Card
-<!-- Complete o número. Chave em maiúsculas, como ABC-123. -->
+## 🎫 Card (opcional)
+<!-- Recomendado. Chave em maiúsculas, como ABC-123. Sem card, apague a seção. -->
 Card Jira: ABC-
 
-## ⭐ 🌳 Destino
-- [ ] ⭐ 🌱 Destino conferido: trabalho entra em `sandbox` por squash; só `sandbox` e `hotfix/` entram em `prod`
+## 🌳 Destino
+- [ ] 🌱 Destino conferido: trabalho entra em `sandbox` por squash; só `sandbox` e `hotfix/` entram em `prod`
 
-## ⭐ ✅ Checklist
-- [ ] ⭐ 💚 Checks obrigatórios verdes
-- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
-- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+## ✅ Checklist
+- [ ] 💚 Checks obrigatórios verdes
+- [ ] 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] 💻 Identificadores novos em inglês, ou este PR não introduz identificador
 - [ ] 🗃️ Migração de banco revisada e reversível, se houver (opcional)
 
 ## 💳 Escopo PCI DSS / LGPD (opcional)
