@@ -29,5 +29,6 @@ Rulesets e required workflows dependem do plano GitHub Team. Uma pessoa aplica o
 - [Jira](docs/jira.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
 - [Padrão de README e de docs](docs/readme-padrao.md)
+- [Nome de repositório](docs/nome-de-repositorio.md)
 - [Templates e labels](docs/templates-e-labels.md)
 - [Segurança](SECURITY.md)
