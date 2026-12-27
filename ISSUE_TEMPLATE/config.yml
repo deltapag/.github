@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: "🎫 Trabalho do time vai no Jira"
+    url: https://github.com/deltapag/.github/blob/prod/docs/jira-cards.md
+    about: Bug, feature e débito técnico do time nascem como card no Jira. Veja qual tipo abrir.
   - name: "📚 Templates, labels e guias"
     url: https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md
     about: Modelos de issue, pull request e labels. Leia o guia antes de abrir uma issue.

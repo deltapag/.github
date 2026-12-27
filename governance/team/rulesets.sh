@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cria ou atualiza os rulesets da organização (plano GitHub Team).
-#   bash scripts/rulesets.sh            cria desligado: nada é bloqueado
-#   bash scripts/rulesets.sh --ativar   liga a proteção
+#   bash governance/team/rulesets.sh            cria desligado: nada é bloqueado
+#   bash governance/team/rulesets.sh --ativar   liga a proteção
 # Uma pessoa admin da organização executa. Pode rodar de novo: atualiza pelo nome, sem duplicar.
 set -euo pipefail
 ORG=deltapag

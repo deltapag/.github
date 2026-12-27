@@ -3,34 +3,34 @@
 ✨ FEATURE: branch `feat/…` criada a partir de `sandbox`. PR para `sandbox`, merge por squash.
 Título = commit do squash (gitmoji):  <gitmoji> [(escopo)]: <assunto no imperativo, em português ou inglês>
 Exemplo: ✨ (billing): adiciona exportação de fatura     ·  sem ponto final, sem a chave Jira
-⭐ = obrigatório (seção e item) · (opcional) = pode apagar ou deixar desmarcado
+Seção e item sem (opcional) no fim são obrigatórios. Os com (opcional) podem ser apagados ou ficar desmarcados.
 Comentário HTML não conta como conteúdo.
 -->
 
-## ⭐ 📋 Resumo
+## 📋 Resumo
 <!-- O que esta funcionalidade entrega, em uma a três frases. -->
 
-## ⭐ 🎫 Card
-<!-- Complete o número. Chave em maiúsculas, como ABC-123. Pode citar a issue: Closes #123. -->
+## 🎫 Card (opcional)
+<!-- Recomendado. Chave em maiúsculas, como ABC-123. Sem card, apague a seção. -->
 Card Jira: ABC-
 
-## ⭐ 🎯 O que foi implementado
+## 🎯 O que foi implementado
 <!-- Lista das mudanças principais. -->
 -
 
-## ⭐ 🧪 Como testar
+## 🧪 Como testar
 <!-- Passos numerados e o resultado esperado de cada um. -->
 1.
 2.
 
-## ⭐ 🌳 Destino
-- [ ] ⭐ 🌱 Branch `feat/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
+## 🌳 Destino
+- [ ] 🌱 Branch `feat/` criada a partir de `sandbox`, destino reapontado para `sandbox`, merge por squash
 
-## ⭐ ✅ Checklist
-- [ ] ⭐ 💚 Checks obrigatórios verdes
-- [ ] ⭐ ✅ Testes cobrindo a funcionalidade, ou o repositório não tem suíte e isso está nas notas
-- [ ] ⭐ 🔐 Nenhum segredo, token ou dado pessoal no diff
-- [ ] ⭐ 💻 Identificadores novos em inglês, ou este PR não introduz identificador
+## ✅ Checklist
+- [ ] 💚 Checks obrigatórios verdes
+- [ ] ✅ Testes cobrindo a funcionalidade, ou o repositório não tem suíte e isso está nas notas
+- [ ] 🔐 Nenhum segredo, token ou dado pessoal no diff
+- [ ] 💻 Identificadores novos em inglês, ou este PR não introduz identificador
 - [ ] 📝 Documentação / README atualizados (opcional)
 - [ ] ♿️ Acessibilidade verificada, se houver interface (opcional)
 - [ ] 🗃️ Migração de banco revisada e reversível, se houver (opcional)

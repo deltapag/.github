@@ -41,8 +41,11 @@ Guias deste repositório:
 - [Branches e releases](https://github.com/deltapag/.github/blob/prod/docs/branches-e-releases.md)
 - [Commits e gitmoji](https://github.com/deltapag/.github/blob/prod/docs/commits-gitmoji.md)
 - [Compartilhamento de segredos](https://github.com/deltapag/.github/blob/prod/docs/compartilhamento-de-segredos.md)
+- [Cards do Jira](https://github.com/deltapag/.github/blob/prod/docs/jira-cards.md)
 - [Jira e o pull request](https://github.com/deltapag/.github/blob/prod/docs/jira.md)
-- [Rulesets](https://github.com/deltapag/.github/blob/prod/docs/rulesets.md)
+- [Code review](https://github.com/deltapag/.github/blob/prod/docs/code-review.md)
+- [Nome de repositório](https://github.com/deltapag/.github/blob/prod/docs/nome-de-repositorio.md)
+- [Governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md)
 - [Padrão de README e de docs](https://github.com/deltapag/.github/blob/prod/docs/readme-padrao.md)
 - [Templates e labels](https://github.com/deltapag/.github/blob/prod/docs/templates-e-labels.md)
 
