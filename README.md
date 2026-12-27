@@ -20,7 +20,7 @@ Em um repositório da organização, em Actions, New workflow, os arquivos de `w
 
 A referência `@prod` é provisória. Quando existir uma tag de release ou um SHA publicado, o modelo deve apontar para ela. Os modelos não usam `pull_request_target`.
 
-Rulesets, custom properties e configuração de repositório ficam em [`governance/`](governance). Uma pessoa admin aplica, como explica [docs/governanca.md](docs/governanca.md). Este repositório é a fonte: o `ai-setup` aponta para cá. Nenhum workflow daqui altera configuração, label, secret nem variável.
+Rulesets, custom properties e configuração de repositório ficam em [`governance/`](governance). Um owner da organização aplica, como explica [docs/governanca.md](docs/governanca.md). Este repositório é a fonte: o `ai-setup` aponta para cá. Nenhum workflow daqui altera configuração, label, secret nem variável.
 
 ## Guias
 
@@ -32,6 +32,14 @@ Rulesets, custom properties e configuração de repositório ficam em [`governan
 - [Code review](docs/code-review.md)
 - [Governança](docs/governanca.md)
 - [Segredos](docs/compartilhamento-de-segredos.md)
+- [Acessos](docs/acessos.md)
+- [Classificação de dados](docs/classificacao-de-dados.md)
+- [Vulnerabilidades e dependências](docs/vulnerabilidades-e-dependencias.md)
+- [Incidentes e postmortem](docs/incidentes.md)
+- [Observabilidade](docs/observabilidade.md)
+- [Padrão de API](docs/padrao-de-api.md)
+- [Ciclo de vida de repositório](docs/ciclo-de-vida-de-repositorio.md)
+- [Decisões da organização](docs/adr/README.md)
 - [Padrão de README e de docs](docs/readme-padrao.md)
 - [Nome de repositório](docs/nome-de-repositorio.md)
 - [Templates e labels](docs/templates-e-labels.md)
