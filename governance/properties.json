@@ -105,6 +105,7 @@
         "worker",
         "lib",
         "sdk",
+        "cli",
         "infra",
         "docs",
         "data",

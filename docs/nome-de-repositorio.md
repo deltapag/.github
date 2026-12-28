@@ -16,7 +16,7 @@ Com isso o nome só responde a duas perguntas: de qual produto é, e o que é.
 <produto>-<componente>-<tipo>
 ```
 
-Exemplos: `liquidacao-agenda-worker`, `splitpos-terminal-pos`, `ticketzy-web`, `plataforma-auth-lib`.
+Exemplos: `liquidacao-agenda-worker`, `splitpos-terminal-pos`, `ticketzy-web`, `plataforma-auth-lib`, `plataforma-segredos-cli`.
 
 ## Regras
 
@@ -61,6 +61,7 @@ O tipo vai também na propriedade `repo_type`, sem o hífen. Monorepo usa `monor
 | `-worker` | Fila, cron, consumidor. |
 | `-lib` | Biblioteca interna. |
 | `-sdk` | Cliente de API externa. |
+| `-cli` | Ferramenta de linha de comando (binário ou pacote npm) usada por pessoas. |
 | `-infra` | Terraform, CDK, Helm. |
 | `-docs` | Documentação. |
 | `-data` | ETL, notebooks, relatórios. |
