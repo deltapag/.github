@@ -26,3 +26,19 @@ jobs:
     permissions:
       contents: write
     uses: deltapag/ci-workflows/.github/workflows/release.yml@prod
+
+  # Check único agregado: os jobs reutilizáveis publicam contextos "job / Nome",
+  # que não batem com os nomes exigidos pelos rulesets. Veja docs/governanca.md.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [release]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Todos os jobs passaram
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

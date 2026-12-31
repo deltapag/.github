@@ -11,6 +11,7 @@ name: CDK diff
 
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
     branches:
       - prod
       - sandbox
@@ -35,3 +36,23 @@ jobs:
       contents: read
       id-token: write
     uses: deltapag/ci-workflows/.github/workflows/cdk-diff.yml@prod
+    # Preencha antes de usar: sem aws-region e role-to-assume o workflow é inválido.
+    with:
+      aws-region: us-east-1 # TROQUE pela região AWS do seu ambiente
+      role-to-assume: arn:aws:iam::<ID-DA-CONTA>:role/<NOME-DA-ROLE-OIDC> # TROQUE pelo ARN da role OIDC
+
+  # Check único agregado: os jobs reutilizáveis publicam contextos "job / Nome",
+  # que não batem com os nomes exigidos pelos rulesets. Veja docs/governanca.md.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [pr-conventions, ci]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Todos os jobs passaram
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

@@ -10,6 +10,7 @@ name: SAM validate
 
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
     branches:
       - prod
       - sandbox
@@ -33,3 +34,19 @@ jobs:
     permissions:
       contents: read
     uses: deltapag/ci-workflows/.github/workflows/sam-validate.yml@prod
+
+  # Check único agregado: os jobs reutilizáveis publicam contextos "job / Nome",
+  # que não batem com os nomes exigidos pelos rulesets. Veja docs/governanca.md.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [pr-conventions, ci]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Todos os jobs passaram
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done
