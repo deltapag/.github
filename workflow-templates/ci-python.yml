@@ -5,6 +5,8 @@
 # hotfix/ sai de prod e abre PR para prod; depois, back-merge prod -> sandbox.
 # A referência @prod é provisória: fixe em uma tag de release ou em um SHA
 # assim que existir uma versão publicada.
+# Use UM template de CI por repositório (o que tem o job ci-ok). Dois workflows publicando ci-ok no mesmo
+# commit podem mascarar um vermelho com um verde; para combinar, junte os jobs num único workflow com um só ci-ok.
 # Não use pull_request_target.
 name: CI Python
 
@@ -27,6 +29,7 @@ jobs:
     name: pr-conventions
     permissions:
       contents: read
+      pull-requests: read
     uses: deltapag/ci-workflows/.github/workflows/pr-conventions.yml@prod
 
   ci:
