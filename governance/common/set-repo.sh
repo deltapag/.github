@@ -8,7 +8,7 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 # criticality e hosting vêm do .github/standards.json quando não forem passados
 if [ -f .github/standards.json ]; then
   for k in criticality hosting; do
-    printf '%s\n' "$@" | grep -q "^$k=" || set -- "$@" "$k=$(node -p "require('./.github/standards.json').infra.$k")"
+    grep -q "^$k=" <<<"$(printf '%s\n' "$@")" || set -- "$@" "$k=$(node -p "require('./.github/standards.json').infra.$k")"
   done
 fi
 PROPS=$(node -e '
@@ -16,5 +16,6 @@ PROPS=$(node -e '
     return { property_name: k, value: k === "stack" ? v.split(",") : v }; });
   process.stdout.write(JSON.stringify({ properties: out }));' "$@")
 gh api -X PATCH "repos/$REPO/properties/values" --input - --silent <<<"$PROPS" && echo "  ✅ properties: $*"
-EM=$(gh api "repos/$REPO/properties/values" -q '.[] | select(.property_name=="in_production") | .value' 2>/dev/null || echo false)
-IN_PRODUCTION=${EM:-false} "$DIR/repo.sh" "$REPO"
+EM=$(gh api "repos/$REPO/properties/values" -q '.[] | select(.property_name=="in_production") | .value' 2>/dev/null || true)
+# a propriedade, quando definida, é o valor explícito; sem ela, repo.sh preserva a variável existente
+if [ -n "$EM" ]; then IN_PRODUCTION=$EM "$DIR/repo.sh" "$REPO"; else "$DIR/repo.sh" "$REPO"; fi

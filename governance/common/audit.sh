@@ -8,6 +8,8 @@ ORG=${1:?"uso: audit.sh ORG [property ...]"}; shift
 [ "$#" -gt 0 ] || set -- company product repo_type team
 NAME_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 pending=0
+# captura antes do loop: se o gh api falhar, o set -e aborta em vez de relatar "nenhuma pendência"
+REPOS=$(gh api --paginate "orgs/$ORG/repos?per_page=100" -q '.[] | [.name, .archived] | @tsv')
 while IFS=$'\t' read -r repo archived; do
   [ "$archived" = "true" ] && continue
   problems=()
@@ -25,6 +27,6 @@ while IFS=$'\t' read -r repo archived; do
     pending=1
     printf '  ⚠️  %s: %s\n' "$repo" "$(IFS=,; echo "${problems[*]}" | sed 's/,/, /g')"
   fi
-done < <(gh api --paginate "orgs/$ORG/repos?per_page=100" -q '.[] | [.name, .archived] | @tsv')
+done <<<"$REPOS"
 [ "$pending" -eq 0 ] && echo "  ✅ nenhuma pendência"
 exit "$pending"

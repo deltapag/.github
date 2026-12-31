@@ -16,6 +16,6 @@ for m in re.finditer(r'name:\s*"([^"]+)"[,\s]+color:\s*"([0-9a-fA-F]{6})"[,\s]+d
     print("\t".join(m.groups()))
 PY
   echo "🏷️  $name"
-  gh label create "$name" --color "$color" --description "$desc" --force "${REPO_FLAG[@]}" >/dev/null
+  gh label create "$name" --color "$color" --description "$desc" --force ${REPO_FLAG[@]+"${REPO_FLAG[@]}"} >/dev/null
 done
 echo "✅ Labels sincronizadas a partir de $FILE"

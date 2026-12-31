@@ -11,7 +11,8 @@ warn() { echo "  ⚠️  $*"; }
 echo "⚙️  Merge e branches — $REPO"
 # squash em trabalho e hotfix (título do PR = commit gitmoji) · merge commit na promoção sandbox → prod
 # e no back-merge prod → sandbox (o título do PR vira a mensagem do merge commit)
-# a descrição do PR NÃO vai para o commit (a seção 🤖 do template fica só no PR)
+# squash: o corpo do commit vem das mensagens dos commits da branch (COMMIT_MESSAGES), não da descrição do PR
+# (a seção 🤖 do template fica só no PR)
 gh api -X PATCH "repos/$REPO" --silent \
   -F allow_squash_merge=true -F allow_merge_commit=true -F allow_rebase_merge=false \
   -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES \
@@ -20,9 +21,21 @@ gh api -X PATCH "repos/$REPO" --silent \
   -F web_commit_signoff_required=false && ok "squash + merge commit, título do PR como mensagem, apaga branch após merge"
 
 echo "🔢 Variáveis do CI"
-gh variable set IN_PRODUCTION       -R "$REPO" -b "${IN_PRODUCTION:-false}"     && ok "IN_PRODUCTION=${IN_PRODUCTION:-false}"
-gh variable set COVERAGE_MIN      -R "$REPO" -b "${COVERAGE_MIN:-75}"       && ok "COVERAGE_MIN=${COVERAGE_MIN:-75}"
-gh variable set COVERAGE_MIN_PROD -R "$REPO" -b "${COVERAGE_MIN_PROD:-85}"  && ok "COVERAGE_MIN_PROD=${COVERAGE_MIN_PROD:-85}"
+# Só grava a variável quando ela não existe ou quando o valor veio explícito pelo ambiente;
+# assim, rodar de novo não desfaz IN_PRODUCTION=true nem um limite de cobertura ajustado.
+set_var() { # nome, valor explícito (pode ser vazio), padrão
+  local name=$1 explicit=$2 default=$3 current
+  if [ -n "$explicit" ]; then
+    gh variable set "$name" -R "$REPO" -b "$explicit" && ok "$name=$explicit"
+  elif current=$(gh variable get "$name" -R "$REPO" 2>/dev/null) && [ -n "$current" ]; then
+    ok "$name=$current (mantido)"
+  else
+    gh variable set "$name" -R "$REPO" -b "$default" && ok "$name=$default (padrão)"
+  fi
+}
+set_var IN_PRODUCTION     "${IN_PRODUCTION:-}"      false
+set_var COVERAGE_MIN      "${COVERAGE_MIN:-}"       75
+set_var COVERAGE_MIN_PROD "${COVERAGE_MIN_PROD:-}"  85
 
 echo "🌳 Trunks"
 DEFAULT=$(gh api "repos/$REPO" -q .default_branch)
