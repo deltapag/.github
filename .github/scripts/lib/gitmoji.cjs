@@ -14,12 +14,20 @@ const MAX_SUBJECT = 72;
 const LOWER = 'a-zà-öø-ÿ';
 const SCOPE = '[a-z0-9][a-z0-9._/-]*';
 
-// Atribuição de autoria a IA — nunca entra em commits nem em nomes de branch.
+// Atribuição de autoria a IA — nunca entra em commits.
+// Co-authored-by só conta como IA pela identidade da ferramenta (e-mail do fornecedor, conta [bot], nome do produto);
+// um nome de pessoa que coincide com o de uma ferramenta (Devin Souza, Claude Martins) não é IA.
 const AI_TOOLS = 'claude|anthropic|copilot|openai|chatgpt|gpt-?\\d|codex|cursor|gemini|devin|windsurf|codeium|aider|tabnine';
-const AI_TRAILER = new RegExp(`^\\s*(co-authored-by|generated-by|assisted-by|ai-assisted)\\s*:.*(${AI_TOOLS}|\\bai\\b|\\bia\\b|noreply@anthropic\\.com)`, 'i');
-const AI_FOOTER = new RegExp(`^\\s*(🤖\\s*)?(generated|created|written|made|gerado|criado|escrito|feito)\\s+(with|by|using|com|por|usando)\\s+.*(${AI_TOOLS}|\\bai\\b|\\bia\\b)`, 'i');
-const AI_INLINE = new RegExp(`\\b(generated|written|created|made|gerado|escrito|criado|feito)\\s+(with|by|using|com|por|usando|pela?|pelo)\\s+(a\\s+|o\\s+)?(${AI_TOOLS}|\\bai\\b|\\bia\\b|intelig[eê]ncia artificial)`, 'i');
-const AI_ROBOT = /🤖/;
+const AI_IDENT = [
+  '@anthropic\\.com', '@openai\\.com', '@cursor\\.com', 'cursoragent@', '@aider\\.chat',
+  'copilot@github\\.com', '[0-9]+\\+copilot@users\\.noreply\\.github\\.com', 'github copilot', 'copilot[^<\\n]*\\[bot\\]',
+  'devin-ai-integration\\[bot\\]', 'copilot-swe-agent\\[bot\\]', 'sourcery-ai\\[bot\\]',
+  'gemini[^<\\n]*<[^>\\n]*@google\\.com', 'claude code', 'chatgpt',
+].join('|');
+const AI_TRAILER = new RegExp(`^\\s*co-authored-by\\s*:.*(${AI_IDENT})`, 'i');
+const AI_DECLARED = new RegExp(`^\\s*(generated-by|assisted-by|ai-assisted)\\s*:.*(${AI_TOOLS}|\\bai\\b|\\bia\\b)`, 'i');
+// "Generated with" só como a linha do bot (🤖 Generated with [Claude Code]…); prosa comum não conta.
+const AI_FOOTER = /^\s*(🤖\s*generated\s+with\b|generated\s+with\s+\[?(claude code|github copilot|chatgpt|codex|cursor))/i;
 
 function parseHeader(header) {
   const h = norm(header);
@@ -45,12 +53,12 @@ function subjectErrors(raw) {
 
 // Retorna as linhas de atribuição a IA encontradas na mensagem
 function aiAttribution(message) {
-  return message.split(/\r?\n/).filter((l) => AI_TRAILER.test(l) || AI_FOOTER.test(l) || AI_INLINE.test(l) || AI_ROBOT.test(l));
+  return message.split(/\r?\n/).filter((l) => AI_TRAILER.test(l) || AI_DECLARED.test(l) || AI_FOOTER.test(l));
 }
 
 // Remove só trailers/rodapés de atribuição (o que as ferramentas inserem sozinhas)
 function stripAiTrailers(message) {
-  const kept = message.split(/\r?\n/).filter((l) => !(AI_TRAILER.test(l) || AI_FOOTER.test(l)));
+  const kept = message.split(/\r?\n/).filter((l) => !(AI_TRAILER.test(l) || AI_DECLARED.test(l) || AI_FOOTER.test(l)));
   return kept.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '') + '\n';
 }
 
@@ -80,7 +88,7 @@ const COMMIT_REGEX = (() => {
   for (const g of LIST) { forms.add(g.emoji); forms.add(norm(g.emoji)); }
   const emojis = [...forms].sort((a, b) => b.length - a.length).map(esc).join('|');
   const subject = `[${LOWER}](?:[^\\n]{0,${MAX_SUBJECT - 2}}[^.\\n])?(?: \\(#[0-9]+\\))?(?:\\n|$)`;
-  return `^(?:(?:${emojis})(?: \\(${SCOPE}\\))?: ${subject}|(?:fixup|squash|amend)! |Merge (?:branch|remote-tracking branch|pull request) )`;
+  return `^(?:(?:${emojis})\uFE0F?(?: \\(${SCOPE}\\))?: ${subject}|(?:fixup|squash|amend)! |Merge (?:branch|remote-tracking branch|pull request) )`;
 })();
 
 // SemVer pelo gitmoji do assunto: 💥 major · ✨ minor · qualquer outro patch
@@ -90,4 +98,4 @@ function bumpOf(header) {
   return e === '💥' ? 'major' : e === '✨' ? 'minor' : 'patch';
 }
 
-module.exports = { LIST, parseHeader, validate, bumpOf, COMMIT_REGEX, aiAttribution, stripAiTrailers, AI_TOOLS, norm, BY_EMOJI, LOWER, SCOPE, MAX_SUBJECT };
+module.exports = { LIST, parseHeader, validate, bumpOf, COMMIT_REGEX, aiAttribution, stripAiTrailers, AI_TOOLS, AI_IDENT, norm, BY_EMOJI, LOWER, SCOPE, MAX_SUBJECT };
