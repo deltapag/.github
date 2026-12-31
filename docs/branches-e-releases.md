@@ -21,10 +21,10 @@ flowchart TD
 
 ## Regras
 
-- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. A chave do card é recomendada, não obrigatória. Ela nasce de `sandbox`.
+- Branch de trabalho só com `feat/`, `fix/` ou `chore/`. Exemplo: `feat/ABC-123-short-slug`. A chave do card é obrigatória na branch ou no corpo do PR (exceto promoção e back-merge). Ela nasce de `sandbox`.
 - Correção urgente de produção usa `hotfix/`, criada a partir de `prod`. Exemplo: `hotfix/ABC-123-short-slug`. O PR vai para `prod`, por squash.
 - O pull request de trabalho entra em `sandbox` por squash. O título do PR é o assunto gitmoji e vira o commit do squash.
-- Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha.
+- Ao abrir o PR, o GitHub sugere `prod`, porque `prod` é o branch padrão. Mude o destino para `sandbox` nessa hora. Se o PR de `feat/`, `fix/` ou `chore/` continuar mirando `prod`, o check `pr-conventions` falha (nos repositórios com o harness do ai-setup, o mesmo check aparece como `conventions`).
 - Promoção para produção é um pull request `sandbox` → `prod`, com merge commit, sem squash. O merge commit preserva os commits de `sandbox`, então `prod` e `sandbox` não divergem. Esse PR não é reapontado para `sandbox`.
 - Só `sandbox` (promoção) e `hotfix/` abrem pull request para `prod`. Qualquer outra origem faz `pr-conventions` falhar.
 - Depois do merge do hotfix, abra o back-merge: pull request `prod` → `sandbox`, com merge commit. Sem ele, a próxima promoção desfaz a correção ou gera conflito. O back-merge não precisa de chave Jira.

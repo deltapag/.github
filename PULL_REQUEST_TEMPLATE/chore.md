@@ -11,8 +11,8 @@ Comentário HTML não conta como conteúdo.
 ## 📋 Resumo
 <!-- O que muda, em uma a três frases. -->
 
-## 🎫 Card (opcional)
-<!-- Recomendado. Chave em maiúsculas, como ABC-123. Sem card, apague a seção. -->
+## 🎫 Card
+<!-- Obrigatório (na branch ou aqui). Chave em maiúsculas, no formato ABC- seguido do número. -->
 Card Jira: ABC-
 
 ## 🏷️ Tipo de tarefa

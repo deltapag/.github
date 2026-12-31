@@ -16,7 +16,7 @@ O corpo, quando existe, fica em português e separado do assunto por uma linha e
 - O escopo é opcional, minúsculo, entre parênteses: `(org)`, `(ci)`, `(billing)`.
 - Não use o formato `<emoji> <tipo>:`. `✨ feat:` e `🐛 fix:` são inválidos.
 
-O título do pull request de trabalho é o assunto do squash. Ele usa o mesmo formato. O corpo do pull request, em português, vira o corpo do commit quando o squash usa o título do PR como assunto.
+O título do pull request de trabalho é o assunto do squash. Ele usa o mesmo formato. O corpo do commit do squash vem das mensagens dos commits da branch (`squash_merge_commit_message=COMMIT_MESSAGES`, definido por `governance/common/repo.sh`), não da descrição do pull request. A descrição do PR, em português, fica só no PR.
 
 ## Versão
 

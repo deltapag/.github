@@ -34,8 +34,8 @@ Comentário HTML não conta como conteúdo.
 ## 🧪 Como validar
 <!-- Evidência local ou em ambiente isolado. Produção não é ambiente de teste. -->
 
-## 🎫 Card (opcional)
-<!-- Recomendado. Chave em maiúsculas, como ABC-123. Sem card, apague a seção. -->
+## 🎫 Card
+<!-- Obrigatório (na branch ou aqui). Chave em maiúsculas, no formato ABC- seguido do número. -->
 Card Jira: ABC-
 
 ## 🌳 Destino

@@ -1,6 +1,6 @@
 # Jira e o pull request
 
-A chave do card vai no nome da branch e na seção `Card` do pull request. É **recomendada, não obrigatória**: sem ela o card não liga sozinho à branch e ao PR, mas nenhum check reprova. Trabalho sem card (ajuste pequeno, dependência, configuração) pode ficar sem chave.
+A chave do card vai no nome da branch e na seção `Card` do pull request. É **obrigatória**: o check `pr-conventions` (`require-jira: true` por padrão) reprova o PR sem chave nem no nome da branch nem no corpo. Ficam isentos só o PR de promoção `sandbox` → `prod` e o back-merge `prod` → `sandbox`. O workflow não isenta bots (como o Dependabot): o repositório que chama o workflow decide, por exemplo com `require-jira: false`. Todo trabalho nasce de um card; para ajuste pequeno, dependência ou configuração, abra um card de chore.
 
 Exemplo de chave: `ABC-123`. A chave é maiúscula. `abc-123` não casa com a integração nem com a regra de nome de branch.
 
@@ -13,10 +13,10 @@ feat/ABC-123-short-slug
 fix/ABC-123-short-slug
 chore/ABC-123-short-slug
 hotfix/ABC-123-short-slug
-chore/update-deps
+chore/ABC-123-update-deps
 ```
 
-A chave, quando existe, vem logo depois do prefixo, em maiúsculas. O resto é minúsculo, com números, hífens e pontos, sem `--`, `..` nem separador nas pontas. Os prefixos e o fluxo de merge estão em [branches e releases](branches-e-releases.md).
+A chave vem logo depois do prefixo, em maiúsculas. Se o nome da branch não a tiver (como `chore/update-deps`), ela precisa estar no corpo do PR. A regra de nome de branch, sozinha, aceita os dois jeitos. O resto é minúsculo, com números, hífens e pontos, sem `--`, `..` nem separador nas pontas. Os prefixos e o fluxo de merge estão em [branches e releases](branches-e-releases.md).
 
 ## Seção Card
 
@@ -26,7 +26,7 @@ No corpo do pull request:
 Card Jira: ABC-123
 ```
 
-Sem card, apague a seção.
+A seção é obrigatória nos templates de trabalho; repita nela a chave da branch.
 
 ## O que a integração liga
 

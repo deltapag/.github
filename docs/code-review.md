@@ -2,7 +2,7 @@
 
 O que quem revisa confere, como classifica o que encontra e como o veredito sai. Vale para a revisão de uma pessoa e para o review automático. Este arquivo é a fonte. A skill `pr-review` do `ai-setup` aplica estas regras e publica o resultado num comentário do PR.
 
-O review automático é consultivo: ele não aprova, não pede mudança, não faz merge e não faz push. Quem aprova e faz merge é uma pessoa. O número de aprovações vem dos [rulesets](governanca.md): um review, dois em repositório crítico ou no escopo PCI DSS.
+O review automático é consultivo: ele não aprova, não pede mudança, não faz merge e não faz push. Quem aprova e faz merge é uma pessoa. O número de aprovações vem dos [rulesets](governanca.md) e depende do plano: `prod` pede 1 aprovação (nos rulesets por repositório e no Enterprise em produção; no plano Team da organização, 1 review em `prod` e em `sandbox`); `sandbox` não exige aprovação nos rulesets por repositório nem no Enterprise; 2 aprovações só no ruleset 09 do Enterprise, para `pci_dss=true`. Não há ruleset que dê 2 aprovações por criticidade.
 
 ## Três frentes
 
