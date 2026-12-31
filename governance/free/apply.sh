@@ -10,6 +10,38 @@ REPO=${1:?uso: apply.sh OWNER/REPO}
 DIR=$(cd "$(dirname "$0")" && pwd)
 "$DIR/../common/repo.sh" "$REPO"
 
+# Aviso (nunca bloqueia): contextos exigidos que nenhum PR recente do repositório publicou.
+# Um contexto exigido que ninguém publica deixa todo PR pendente para sempre.
+preflight_checks() {
+  local required="" f seen sha pr ctx miss=0
+  if [ -n "${CHECKS:-}" ]; then required=$(tr ',' '\n' <<<"$CHECKS" | sed 's/^ *//;s/ *$//' | sed '/^$/d')
+  else
+    for f in "$DIR"/rulesets/prod.json "$DIR"/rulesets/sandbox.json; do
+      required+=$'\n'$(node -e 'for (const r of JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).rules) if (r.type === "required_status_checks") for (const c of r.parameters.required_status_checks) console.log(c.context)' "$f")
+    done
+    required=$(sort -u <<<"$required" | sed '/^$/d')
+  fi
+  echo "🔎 Checks exigidos pelos rulesets: $(tr '\n' ' ' <<<"$required")"
+  seen=""
+  for pr in $(gh pr list -R "$REPO" --state all --limit 5 --json number -q '.[].number' 2>/dev/null || true); do
+    sha=$(gh api "repos/$REPO/pulls/$pr" -q .head.sha 2>/dev/null || true)
+    [ -n "$sha" ] || continue
+    seen+=$'\n'$(gh api --paginate "repos/$REPO/commits/$sha/check-runs?per_page=100" -q '.check_runs[].name' 2>/dev/null || true)
+  done
+  if [ -z "$(sed '/^$/d' <<<"$seen")" ]; then
+    echo "  ℹ️  nenhum check-run encontrado em PRs recentes de $REPO; não dá para conferir os contextos."; return 0
+  fi
+  while IFS= read -r ctx; do
+    [ -n "$ctx" ] || continue
+    grep -Fxq -- "$ctx" <<<"$seen" || { miss=1
+      echo "  ⚠️  o contexto exigido '$ctx' nunca apareceu nos PRs recentes de $REPO — todo PR ficaria esperando por ele." ; }
+  done <<<"$required"
+  [ "$miss" = 0 ] && echo "  ✅ todos os contextos exigidos já foram publicados" \
+    || echo "     Sugestão: rode de novo com CHECKS=<contextos que o CI do repo publica>, por exemplo CHECKS=\"ci-ok\" (docs/governanca.md, seção sobre nomes de checks)."
+  return 0
+}
+preflight_checks || true
+
 echo "🛡️  Rulesets (repositório)"
 VIS=$(gh api "repos/$REPO" -q .visibility)
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT

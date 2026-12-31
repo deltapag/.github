@@ -20,7 +20,7 @@ A lista fica em [`governance/properties.json`](../governance/properties.json).
 | Propriedade | Valores | Para quê |
 | --- | --- | --- |
 | `in_production` | `true`, `false` | Seleciona o ruleset de `prod` e espelha a variável `IN_PRODUCTION` do CI |
-| `pci_dss` | `true`, `false` | Escopo PCI DSS: 2 aprovações e commit assinado |
+| `pci_dss` | `true`, `false` | Escopo PCI DSS: 2 aprovações e commit assinado (ruleset 09, só no Enterprise) |
 | `criticality` | `low`, `medium`, `high` | Onde o projeto pode rodar |
 | `hosting` | `aws`, `azure`, `vps`, `other` | Onde o projeto roda |
 | `stack` | `node`, `python`, `flutter`, `php`, `docker`, `infra`, `docs` | Filtro e ruleset por stack |
@@ -88,7 +88,7 @@ Um check obrigatório que não existe no repositório bloqueia todo merge. O nom
 2. Na aba Checks de um PR, confirme o nome `pr-conventions / Convenções`.
 3. Acrescente o repositório a `CONVENTIONS_REPOS` no script e rode de novo.
 
-O modo estrito fica desligado: depois de uma promoção, `prod` tem um merge commit que `sandbox` não tem, e o modo estrito pediria um back-merge antes de cada promoção. Repositório crítico, que pede dois reviews, precisa de um ruleset próprio.
+O modo estrito fica desligado: depois de uma promoção, `prod` tem um merge commit que `sandbox` não tem, e o modo estrito pediria um back-merge antes de cada promoção. Nenhum ruleset deste plano pede dois reviews: repositório crítico que precise disso exige um ruleset próprio (o ruleset 09, de `pci_dss`, é do Enterprise).
 
 ## 🆓 Repositório nos planos Free e Team/Pro
 
@@ -107,6 +107,24 @@ Roda `common/repo.sh` e cria três rulesets no repositório:
 
 Check obrigatório que nunca roda trava todo PR. Repositório que usa `deltapag/ci-workflows` publica `job / Nome`: passe `CHECKS` com os nomes reais. Code owner review precisa de `.github/CODEOWNERS`, senão a regra não tem efeito.
 
+### Nomes dos checks exigidos
+
+Há dois esquemas de nome, e o ruleset só enxerga o contexto exato:
+
+- **Nomes simples** (`ci-ok`, `standards`, `conventions`, `release-check`, `pr-template`): vêm dos wrappers do harness do `ai-setup`, que expõem cada check com esse nome. É o que os rulesets exigem por padrão.
+- **`job / Nome`** (por exemplo `pr-conventions / Convenções`): é o que aparece quando o repositório chama `deltapag/ci-workflows` direto, como nos [workflow-templates](../workflow-templates). O nome do check é `<job do caller> / <job interno>`.
+
+`release-check` e `pr-template` só existem hoje no harness do `ai-setup`. Um repositório que usa só os workflow-templates nunca publica esses dois, nem `standards`; com os rulesets padrão, todo PR ficaria esperando por eles.
+
+Os templates de CI (todos menos `release.yml`) trazem um job final `ci-ok` que agrega os outros. Use **um template de CI por repositório**, ou junte os jobs num único workflow com um só `ci-ok`: vários workflows publicando `ci-ok` no mesmo commit podem mascarar um vermelho com um verde. O `release.yml` não define `ci-ok`, porque roda em push e o resultado cairia nos commits de `sandbox` e `prod`, que são o head dos PRs de promoção e de back-merge. Para um repositório que usa só os templates, exija apenas o `ci-ok`:
+
+```bash
+CHECKS="ci-ok" governance/free/apply.sh deltapag/REPO
+CHECKS="ci-ok,pr-conventions / Convenções" governance/free/apply.sh deltapag/REPO   # vários, separados por vírgula
+```
+
+`CHECKS` troca a lista de checks de todos os rulesets de branch do script (a política passa a exigir só o que você listou). Antes de aplicar, o `apply.sh` compara os contextos exigidos com os check-runs dos PRs recentes do repositório e avisa, sem bloquear, sobre cada um que nunca apareceu.
+
 No **Free privado** não há ruleset. O script avisa e desliga *apagar branch depois do merge*, porque nada impediria o GitHub de apagar `sandbox` depois da promoção. Os hooks locais e os checks continuam rodando, mas não bloqueiam o merge.
 
 ## 🏢 Organização no plano Enterprise
@@ -114,20 +132,24 @@ No **Free privado** não há ruleset. O script avisa e desliga *apagar branch de
 ```bash
 governance/enterprise/apply-org.sh deltapag                       # propriedades e rulesets; padrões em evaluate
 governance/enterprise/apply-org.sh deltapag --enforce             # depois de 1 a 2 semanas em Rule insights
-governance/enterprise/apply-org.sh deltapag --enforce --required-workflows deltapag/.github
+governance/enterprise/apply-org.sh deltapag --enforce --required-workflows deltapag/<repo-central>
 ```
+
+**`--required-workflows` não é utilizável hoje.** A opção exige um repositório central com `.github/workflows/ci.yml` e `.github/workflows/conventions.yml` na branch `prod`, e nenhum repositório da organização tem esses arquivos (o `deltapag/.github` também não). O `apply-org.sh` confere os dois antes de criar a regra e, sem eles, mostra o erro e pula a regra. Não conte com ela até existir esse repositório.
 
 | Ruleset | Alvo | Regra |
 | --- | --- | --- |
-| 01 Branches convencionais | todas as branches | `feat/`, `fix/`, `chore/`, `hotfix/` com chave Jira opcional, trunks e bots |
+| 01 Branches convencionais | todas as branches | `feat/`, `fix/`, `chore/`, `hotfix/` (a chave Jira no nome é aceita, mas a exigência está no `pr-conventions`), trunks e bots |
 | 02 Commits gitmoji | todas | `<gitmoji> [(escopo)]: <assunto>` e nenhuma atribuição de IA |
 | 03 prod · produção | `prod`, `in_production=true` | PR, 1 aprovação, code owners, aprovação depois do último push, checks |
 | 04 prod · pré-produção | `prod`, `in_production=false` | PR, `conventions` e `standards` |
 | 05 sandbox | `sandbox` | PR, `ci-ok`, `standards` e `conventions` |
 | 06 Tags de versão | `v*` | só o Actions cria, imutável |
 | 07 Formato de tags | todas as tags | `vX.Y.Z`, `vX.Y.Z-sandbox.N`, `vX`, `vX.Y` |
-| 08 Arquivos sensíveis | push | bloqueia `.env`, chaves, `tfstate` e arquivo acima de 10 MB |
+| 08 Arquivos sensíveis | push | bloqueia `.env`, `.env.<ambiente>` (local, prod, prd, production, sandbox, sbx, staging, stg, homolog, hml, dev, development, test), cópias (`.bak`, `.backup`, `.old`, `.orig`, `.save`, `~`, `.swp`), `.env.*.local`, chaves, `tfstate` e arquivo acima de 10 MB; `.env.example` e `.env.sample` continuam liberados |
 | 09 PCI DSS | `prod` e `sandbox`, `pci_dss=true` | 2 aprovações, code owners, commit assinado |
+
+As regex dos rulesets 01 e 02 saem de `.github/scripts/lib/gitmoji.cjs` e `governance/enterprise/patterns.js`. A detecção de atribuição de IA casa a identidade da ferramenta (e-mail do fornecedor, conta `[bot]`, nome do produto), não o primeiro nome de uma pessoa, e o gitmoji aceita um U+FE0F a mais. Como o `ai-setup` sincroniza esses arquivos, ele precisa sincronizar de novo depois que esta mudança chegar a `prod`.
 
 Rode `apply-org.sh` de novo quando a lista de gitmojis mudar. Ele apaga pelo nome os rulesets do plano Team (`prod`, `sandbox`, `release-tags`) e os do modelo antigo. Os checks `ci-ok`, `conventions`, `standards`, `release-check` e `pr-template` são referenciados pelos rulesets: renomear um deles quebra todos.
 
