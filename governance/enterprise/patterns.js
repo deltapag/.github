@@ -8,7 +8,7 @@ const gitmoji = require(path.join(root, '.github/scripts/lib/gitmoji.cjs'));
 const branch = require(path.join(root, '.github/scripts/lib/branch.cjs'));
 
 const COMMIT = gitmoji.COMMIT_REGEX; // <gitmoji> [(escopo)]: <assunto> — mesma regra do hook e do check `conventions`
-const AI = `(?i)co-authored-by\\s*:.*(?:${gitmoji.AI_IDENT})|(?:generated-by|assisted-by|ai-assisted)\\s*:.*(?:${gitmoji.AI_TOOLS}|noreply@anthropic\\.com)|🤖\\s*generated\\s+with\\b`;
+const AI = `(?i)co-authored-by\\s*:.*(?:${gitmoji.AI_IDENT})|(?:generated-by|assisted-by|ai-assisted)\\s*:.*(?:${gitmoji.AI_TOOLS}|noreply@anthropic\\.com)|🤖|(?:generated|written|created|made|gerado|escrito|criado|feito)\\s+(?:with|by|using|com|por|usando)\\s+(?:a\\s+|o\\s+)?(?:${gitmoji.AI_TOOLS}|ai|ia)\\b`;
 
 module.exports = { COMMIT, AI, BRANCH: branch.REGEX };
 if (require.main === module) console.log(JSON.stringify(module.exports, null, 2));
