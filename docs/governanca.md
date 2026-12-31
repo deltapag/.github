@@ -116,7 +116,7 @@ Há dois esquemas de nome, e o ruleset só enxerga o contexto exato:
 
 `release-check` e `pr-template` só existem hoje no harness do `ai-setup`. Um repositório que usa só os workflow-templates nunca publica esses dois, nem `standards`; com os rulesets padrão, todo PR ficaria esperando por eles.
 
-Os workflow-templates trazem um job final `ci-ok` que agrega os outros. Para um repositório que usa só os templates, exija apenas esse:
+Os templates de CI (todos menos `release.yml`) trazem um job final `ci-ok` que agrega os outros. Use **um template de CI por repositório**, ou junte os jobs num único workflow com um só `ci-ok`: vários workflows publicando `ci-ok` no mesmo commit podem mascarar um vermelho com um verde. O `release.yml` não define `ci-ok`, porque roda em push e o resultado cairia nos commits de `sandbox` e `prod`, que são o head dos PRs de promoção e de back-merge. Para um repositório que usa só os templates, exija apenas o `ci-ok`:
 
 ```bash
 CHECKS="ci-ok" governance/free/apply.sh deltapag/REPO
@@ -135,7 +135,7 @@ governance/enterprise/apply-org.sh deltapag --enforce             # depois de 1 
 governance/enterprise/apply-org.sh deltapag --enforce --required-workflows deltapag/<repo-central>
 ```
 
-`--required-workflows` aponta para um repositório central da organização que tenha `.github/workflows/ci.yml` e `.github/workflows/conventions.yml` na branch `prod`. O `apply-org.sh` confere os dois arquivos antes de criar a regra e, se faltar algum, mostra o erro e pula essa regra. O `deltapag/.github` não tem esses workflows, então não serve como alvo.
+**`--required-workflows` não é utilizável hoje.** A opção exige um repositório central com `.github/workflows/ci.yml` e `.github/workflows/conventions.yml` na branch `prod`, e nenhum repositório da organização tem esses arquivos (o `deltapag/.github` também não). O `apply-org.sh` confere os dois antes de criar a regra e, sem eles, mostra o erro e pula a regra. Não conte com ela até existir esse repositório.
 
 | Ruleset | Alvo | Regra |
 | --- | --- | --- |
@@ -146,8 +146,10 @@ governance/enterprise/apply-org.sh deltapag --enforce --required-workflows delta
 | 05 sandbox | `sandbox` | PR, `ci-ok`, `standards` e `conventions` |
 | 06 Tags de versão | `v*` | só o Actions cria, imutável |
 | 07 Formato de tags | todas as tags | `vX.Y.Z`, `vX.Y.Z-sandbox.N`, `vX`, `vX.Y` |
-| 08 Arquivos sensíveis | push | bloqueia `.env`, `.env.local`, `.env.*.local`, `.env.production`, `.env.development`, `.env.staging`, `.env.test`, chaves, `tfstate` e arquivo acima de 10 MB; `.env.example` e `.env.sample` continuam liberados |
+| 08 Arquivos sensíveis | push | bloqueia `.env`, `.env.<ambiente>` (local, prod, prd, production, sandbox, sbx, staging, stg, homolog, hml, dev, development, test), cópias (`.bak`, `.backup`, `.old`, `.orig`, `.save`, `~`, `.swp`), `.env.*.local`, chaves, `tfstate` e arquivo acima de 10 MB; `.env.example` e `.env.sample` continuam liberados |
 | 09 PCI DSS | `prod` e `sandbox`, `pci_dss=true` | 2 aprovações, code owners, commit assinado |
+
+As regex dos rulesets 01 e 02 saem de `.github/scripts/lib/gitmoji.cjs` e `governance/enterprise/patterns.js`. A detecção de atribuição de IA casa a identidade da ferramenta (e-mail do fornecedor, conta `[bot]`, nome do produto), não o primeiro nome de uma pessoa, e o gitmoji aceita um U+FE0F a mais. Como o `ai-setup` sincroniza esses arquivos, ele precisa sincronizar de novo depois que esta mudança chegar a `prod`.
 
 Rode `apply-org.sh` de novo quando a lista de gitmojis mudar. Ele apaga pelo nome os rulesets do plano Team (`prod`, `sandbox`, `release-tags`) e os do modelo antigo. Os checks `ci-ok`, `conventions`, `standards`, `release-check` e `pr-template` são referenciados pelos rulesets: renomear um deles quebra todos.
 

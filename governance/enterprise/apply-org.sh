@@ -4,7 +4,8 @@
 #   • Sem --enforce, as regras de padrão (branch, commit, formato de tag) entram em modo "evaluate":
 #     o GitHub registra quem violaria sem bloquear (Insights → Rule insights). Rode de novo com --enforce.
 #   • --required-workflows: repositório central (branch `prod`) que TEM .github/workflows/ci.yml e conventions.yml
-#     (o script confere antes de criar a regra e pula se faltarem; deltapag/.github não os tem)
+#     (o script confere antes de criar a regra e pula se faltarem; nenhum repositório os tem hoje,
+#     então a opção ainda não é utilizável)
 #     para exigir em todos os repos em produção, no PR para `prod`.
 set -euo pipefail
 ORG=${1:?uso: apply-org.sh ORG [--enforce] [--required-workflows OWNER/REPO]}; shift

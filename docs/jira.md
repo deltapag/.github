@@ -26,7 +26,7 @@ No corpo do pull request:
 Card Jira: ABC-123
 ```
 
-A seção é obrigatória nos templates de trabalho; repita nela a chave da branch.
+A seção é `(opcional)` no template: apague-a quando a chave já está no nome da branch; senão, preencha-a (a chave precisa estar em um dos dois lugares).
 
 ## O que a integração liga
 

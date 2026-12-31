@@ -10,8 +10,8 @@ Comentário HTML não conta como conteúdo.
 ## 📋 Resumo
 <!-- O que esta funcionalidade entrega, em uma a três frases. -->
 
-## 🎫 Card
-<!-- Obrigatório (na branch ou aqui). Chave em maiúsculas, no formato ABC- seguido do número. -->
+## 🎫 Card (opcional)
+<!-- A chave Jira é obrigatória na branch OU aqui (maiúsculas, formato ABC- seguido do número). Se já está no nome da branch, apague a seção. -->
 Card Jira: ABC-
 
 ## 🎯 O que foi implementado

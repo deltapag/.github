@@ -11,8 +11,8 @@ Comentário HTML não conta como conteúdo.
 ## 📋 Resumo
 <!-- Qual defeito foi corrigido, em uma ou duas frases. -->
 
-## 🎫 Card
-<!-- Obrigatório (na branch ou aqui). Chave em maiúsculas, no formato ABC- seguido do número. -->
+## 🎫 Card (opcional)
+<!-- A chave Jira é obrigatória na branch OU aqui (maiúsculas, formato ABC- seguido do número). Se já está no nome da branch, apague a seção. -->
 Card Jira: ABC-
 
 ## 🔍 Causa raiz

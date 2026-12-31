@@ -63,7 +63,7 @@ Commit e PR **não** dizem que foram feitos com ou por IA: nada de `Co-Authored-
 
 - O título é o assunto do commit, no mesmo formato. Ele vira o commit do squash ou a mensagem do merge commit.
 - O template entra pelo prefixo da branch. Seção e item sem `(opcional)` são obrigatórios.
-- Aprovações exigidas pelos rulesets: `prod` pede 1 aprovação (com code owners e aprovação depois do último push) nos planos Free/Team-Pro por repositório e no Enterprise em repositório em produção; `sandbox` não exige aprovação; 2 aprovações só no Enterprise, em repositório com `pci_dss=true` (ruleset 09). Detalhes em [governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md). Não faça merge com check vermelho nem force-push em `prod` ou `sandbox`.
+- Aprovações exigidas, por plano: **Team** (organização): 1 review em `prod` e em `sandbox`, sem code owner nem aprovação depois do último push. **Free/Team-Pro** (por repositório): `prod` pede 1 aprovação, com code owners e aprovação depois do último push; `sandbox` pede 0. **Enterprise**: `prod` em produção pede 1 (com code owners e aprovação depois do último push), pré-produção e `sandbox` pedem 0; 2 aprovações só em repositório com `pci_dss=true` (ruleset 09). Detalhes em [governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md). Não faça merge com check vermelho nem force-push em `prod` ou `sandbox`.
 - Agente não faz commit, merge nem tag em `prod` ou `sandbox`. Quem faz merge é uma pessoa.
 
 | Check | Valida |
