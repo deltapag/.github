@@ -116,6 +116,6 @@ Não commite `.env` real nem segredo. Não cole dado de cliente, de cartão nem 
 
 ## 🤖 Agentes de IA
 
-- `AGENTS.md`, em inglês e enxuto, é a regra única para qualquer agente. `CLAUDE.md` só importa ele.
+- `AGENTS.md`, em inglês e enxuto, é a regra do repositório para qualquer agente. `CLAUDE.md` importa ele, porque o Claude Code não lê o `AGENTS.md` sozinho. O `ai-setup` mantém esse import e acrescenta, num bloco próprio do `CLAUDE.md`, os imports das regras que instala em `.claude/`. As regras que valem para todo repositório podem vir da suíte global, em `~/.claude`.
 - A atribuição do agente fica desligada em `.claude/settings.json`, coerente com a regra de commit.
 - Agente segue as mesmas regras de branch, commit e PR. Skills e regras que o time criar ficam em inglês.
