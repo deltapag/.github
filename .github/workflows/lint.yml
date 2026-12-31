@@ -65,7 +65,7 @@ jobs:
         run: python -m pip install --require-hashes -r .github/lint/requirements.txt
 
       - name: Run actionlint
-        run: actionlint
+        run: actionlint .github/workflows/*.yml workflow-templates/*.yml
 
       - name: Run yamllint
         run: yamllint -s .

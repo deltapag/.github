@@ -3,7 +3,9 @@
 # Uso: governance/enterprise/apply-org.sh ORG [--enforce] [--required-workflows OWNER/REPO]
 #   • Sem --enforce, as regras de padrão (branch, commit, formato de tag) entram em modo "evaluate":
 #     o GitHub registra quem violaria sem bloquear (Insights → Rule insights). Rode de novo com --enforce.
-#   • --required-workflows: repositório central (branch padrão `prod`) com .github/workflows/{ci,conventions}.yml
+#   • --required-workflows: repositório central (branch `prod`) que TEM .github/workflows/ci.yml e conventions.yml
+#     (o script confere antes de criar a regra e pula se faltarem; nenhum repositório os tem hoje,
+#     então a opção ainda não é utilizável)
 #     para exigir em todos os repos em produção, no PR para `prod`.
 set -euo pipefail
 ORG=${1:?uso: apply-org.sh ORG [--enforce] [--required-workflows OWNER/REPO]}; shift
@@ -45,7 +47,12 @@ for f in "$DIR"/rulesets/*.json; do upsert "$(render "$f")"; done
 if [ -n "$WF_REPO" ]; then
   echo "⚙️  Required workflows de $WF_REPO (repos em produção)"
   RID=$(gh api "repos/$WF_REPO" -q .id)
-  upsert "$(node -e '
+  WF_OK=1
+  for wf in ci.yml conventions.yml; do
+    gh api "repos/$WF_REPO/contents/.github/workflows/$wf?ref=prod" --silent 2>/dev/null \
+      || { echo "  ❌ $WF_REPO não tem .github/workflows/$wf na branch prod; regra de workflows obrigatórios não criada." >&2; WF_OK=0; }
+  done
+  [ "$WF_OK" = 1 ] && upsert "$(node -e '
     const [rid] = process.argv.slice(1);
     const wf = (p) => ({ repository_id: +rid, path: p, ref: "refs/heads/prod" });
     process.stdout.write(JSON.stringify({

@@ -63,7 +63,7 @@ Commit e PR **não** dizem que foram feitos com ou por IA: nada de `Co-Authored-
 
 - O título é o assunto do commit, no mesmo formato. Ele vira o commit do squash ou a mensagem do merge commit.
 - O template entra pelo prefixo da branch. Seção e item sem `(opcional)` são obrigatórios.
-- Pelo menos um review; dois em repositório crítico ou no escopo PCI DSS. Não faça merge com check vermelho nem force-push em `prod` ou `sandbox`.
+- Aprovações exigidas, por plano: **Team** (organização): 1 review em `prod` e em `sandbox`, sem code owner nem aprovação depois do último push. **Free/Team-Pro** (por repositório): `prod` pede 1 aprovação, com code owners e aprovação depois do último push; `sandbox` pede 0. **Enterprise**: `prod` em produção pede 1 (com code owners e aprovação depois do último push), pré-produção e `sandbox` pedem 0; 2 aprovações só em repositório com `pci_dss=true` (ruleset 09). Detalhes em [governança](https://github.com/deltapag/.github/blob/prod/docs/governanca.md). Não faça merge com check vermelho nem force-push em `prod` ou `sandbox`.
 - Agente não faz commit, merge nem tag em `prod` ou `sandbox`. Quem faz merge é uma pessoa.
 
 | Check | Valida |
@@ -116,6 +116,6 @@ Não commite `.env` real nem segredo. Não cole dado de cliente, de cartão nem 
 
 ## 🤖 Agentes de IA
 
-- `AGENTS.md`, em inglês e enxuto, é a regra única para qualquer agente. `CLAUDE.md` só importa ele.
+- `AGENTS.md`, em inglês e enxuto, é a regra do repositório para qualquer agente. `CLAUDE.md` importa ele, porque o Claude Code não lê o `AGENTS.md` sozinho. O `ai-setup` mantém esse import e acrescenta, num bloco próprio do `CLAUDE.md`, os imports das regras que instala em `.claude/`. As regras que valem para todo repositório podem vir da suíte global, em `~/.claude`.
 - A atribuição do agente fica desligada em `.claude/settings.json`, coerente com a regra de commit.
 - Agente segue as mesmas regras de branch, commit e PR. Skills e regras que o time criar ficam em inglês.

@@ -68,7 +68,7 @@ Os prazos legais de dado pessoal e de registro financeiro dependem do tratamento
 
 - Prompt, contexto e anexo enviado a IA ou a qualquer ferramenta externa segue a linha "Prompt de IA" da tabela: nada de cartão, pessoal, segredo nem dump de banco.
 - Para depurar com dado real, use um caso sintético que reproduz o problema.
-- Ferramenta de IA com acesso ao repositório usa a configuração do `ai-setup` (sem atribuição, hooks que bloqueiam segredo).
+- Ferramenta de IA com acesso ao repositório usa a configuração do `ai-setup` (sem atribuição, hooks que bloqueiam segredo). A máquina recebe a suíte global uma vez, com `npx github:deltapag/ai-setup global`, e cada repositório recebe o instalador de repositório. Os hooks que bloqueiam segredo ficam também no repositório, para quem não tem a suíte global, o CI e sessões na nuvem.
 
 ## Mais
 

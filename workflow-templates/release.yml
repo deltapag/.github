@@ -5,6 +5,7 @@
 # A referência @prod é provisória: fixe em uma tag de release ou em um SHA
 # assim que existir uma versão publicada.
 # Não use pull_request_target.
+# Este template não define ci-ok: o ci-ok vem do template de CI do repositório (um por repositório).
 name: Release
 
 on:
