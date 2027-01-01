@@ -41,7 +41,7 @@ Não há branch `feature/`, `bugfix/`, `release/` nem `main`. A branch `hotfix/`
 
 O pull request de trabalho mira `sandbox` e entra por squash. Ao abrir, o GitHub sugere `prod`. Reaponte para `sandbox`. A promoção é um pull request `sandbox` → `prod`, com merge commit. Ela usa `release.md` (link Promoção no seletor), com o título `🔖 (release): promove sandbox para prod`. A versão aparece no `release-check`, não no título. A tag continua sendo criada pelo workflow de release.
 
-A chave Jira é obrigatória na branch, como `feat/ABC-123-short-slug`, ou no corpo, como `Card Jira: ABC-123` (isentos: promoção e back-merge). A seção 🎫 Card é `(opcional)` no template: apague-a quando a chave já está no nome da branch; senão, preencha-a. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `✨ (billing): adiciona exportação de fatura`. Não use `✨ feat:`.
+A chave Jira é obrigatória na branch, como `feat/ABC-123-short-slug`, ou no corpo, como `Card Jira: ABC-123` (isentos: promoção, back-merge e PR de bot). A seção 🎫 Card é `(opcional)` no template: apague-a quando a chave já está no nome da branch; senão, preencha-a. O título não leva a chave. O título segue `<gitmoji> [(escopo)]: <assunto no imperativo>`, em português ou inglês. Exemplo: `✨ (billing): adiciona exportação de fatura`. Não use `✨ feat:`.
 
 O modelo de branch está em [branches e releases](branches-e-releases.md). A chave está em [Jira](jira.md). O título está em [commits e gitmoji](commits-gitmoji.md).
 

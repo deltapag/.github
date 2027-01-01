@@ -1,6 +1,6 @@
 # Jira e o pull request
 
-A chave do card vai no nome da branch e na seção `Card` do pull request. É **obrigatória**: o check `pr-conventions` (`require-jira: true` por padrão) reprova o PR sem chave nem no nome da branch nem no corpo. Ficam isentos só o PR de promoção `sandbox` → `prod` e o back-merge `prod` → `sandbox`. O workflow não isenta bots (como o Dependabot): o repositório que chama o workflow decide, por exemplo com `require-jira: false`. Todo trabalho nasce de um card; para ajuste pequeno, dependência ou configuração, abra um card de chore.
+A chave do card vai no nome da branch e na seção `Card` do pull request. É **obrigatória**: o check `pr-conventions` (`require-jira: true` por padrão) reprova o PR sem chave nem no nome da branch nem no corpo. Ficam isentos o PR de promoção `sandbox` → `prod`, o back-merge `prod` → `sandbox` e o PR aberto por bot (autor do tipo `Bot`, como `dependabot[bot]` e `renovate[bot]`). No PR de bot, a branch, o título e os trailers de IA continuam sendo validados. Todo trabalho nasce de um card; para ajuste pequeno, dependência ou configuração, abra um card de chore.
 
 Exemplo de chave: `ABC-123`. A chave é maiúscula. `abc-123` não casa com a integração nem com a regra de nome de branch.
 
